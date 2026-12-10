@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unsere Vögel &amp; Säugetiere am Futterplatz – Beobachtungsliste</title>
+  <title>Unsere Vögel, Säugetiere &amp; Schnecken am Futterplatz – Beobachtungsliste</title>
   <!-- Tailwind CSS für responsives Layout & Abstände -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -142,7 +141,7 @@
           </svg>
         </button>
         <span class="font-bold text-stone-900 text-sm sm:text-base tracking-tight truncate block">
-          Unsere Vögel &amp; Säugetiere am Futterplatz
+          Unsere Vögel, Säugetiere &amp; Schnecken am Futterplatz
         </span>
       </div>
 
@@ -154,27 +153,27 @@
 
   <!-- Druck-Kopfzeile (nur beim Drucken sichtbar) -->
   <div class="print-only-header hidden">
-    <h1 class="text-lg font-bold text-stone-900">Unsere Vögel &amp; Säugetiere am Futterplatz</h1>
-    <p class="text-xs text-stone-600">Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel &amp; 11 Säugetiere · © 2026 Marianne Zutz / Paolo Colaninno</p>
+    <h1 class="text-lg font-bold text-stone-900">Unsere Vögel, Säugetiere &amp; Schnecken am Futterplatz</h1>
+    <p class="text-xs text-stone-600">Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel, 11 Säugetiere &amp; 4 Schnecken · © 2026 Marianne Zutz / Paolo Colaninno</p>
   </div>
 
   <!-- Hauptinhalt -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
 
-    <!-- 1. Header-Bereich mit Zähler 'GESEHEN 0 / 37' und 'Liste drucken' -->
+    <!-- 1. Header-Bereich mit Zähler 'GESEHEN 0 / 41' und 'Liste drucken' -->
     <section class="hero-green rounded-2xl p-4 sm:p-5 text-white shadow-md">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div class="flex items-center gap-3.5">
           <div class="bg-white/15 border border-white/25 rounded-2xl px-4 py-2.5 text-center min-w-[108px] shrink-0">
             <div class="text-[10px] font-extrabold tracking-widest uppercase text-emerald-100">GESEHEN</div>
-            <div id="seenCounter" class="text-2xl sm:text-3xl font-extrabold tabular-nums leading-tight">0 / 37</div>
+            <div id="seenCounter" class="text-2xl sm:text-3xl font-extrabold tabular-nums leading-tight">0 / 41</div>
           </div>
           <div>
             <h1 class="text-lg sm:text-xl font-bold leading-snug">
-              Unsere Vögel &amp; Säugetiere am Futterplatz
+              Unsere Vögel, Säugetiere &amp; Schnecken am Futterplatz
             </h1>
             <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">
-              Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel &amp; 11 Säugetiere · © 2026 Marianne Zutz / Paolo Colaninno
+              Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel, 11 Säugetiere &amp; 4 Schnecken · © 2026 Marianne Zutz / Paolo Colaninno
             </p>
           </div>
         </div>
@@ -251,17 +250,17 @@
 
     <!-- Anzahl- und Statuszeile über dem Kartenraster -->
     <div class="no-print flex items-center justify-between gap-2 px-1 text-xs sm:text-sm text-stone-600">
-      <span id="visibleCountText" class="font-medium">Zeige 37 von 37 Arten</span>
+      <span id="visibleCountText" class="font-medium">Zeige 41 von 41 Arten</span>
       <button
         type="button"
         id="showAllLink"
         class="hidden font-semibold text-emerald-800 hover:text-emerald-950 underline underline-offset-2 cursor-pointer"
       >
-        Alle 37 Arten anzeigen
+        Alle 41 Arten anzeigen
       </button>
     </div>
 
-    <!-- 4. Kartenraster für alle 37 Arten -->
+    <!-- 4. Kartenraster für alle 41 Arten -->
     <section id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" aria-label="Beobachtete Arten"></section>
 
     <!-- Leerer Zustand bei Suchtreffer = 0 -->
@@ -276,7 +275,7 @@
   <footer class="bg-white border-t border-stone-200/90 mt-8">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-600">
       <div class="font-semibold text-stone-800">© 2026 Marianne Zutz / Paolo Colaninno</div>
-      <div>Unsere Vögel &amp; Säugetiere am Futterplatz · 26 Vögel &amp; 11 Säugetiere</div>
+      <div>Unsere Vögel, Säugetiere &amp; Schnecken am Futterplatz · 26 Vögel, 11 Säugetiere &amp; 4 Schnecken</div>
     </div>
   </footer>
 
@@ -325,7 +324,7 @@
         return 'https://placehold.co/800x480/e8ede9/' + accent + '?text=' + cleanLabel;
       }
 
-      // 26 Vogelarten + 11 Säugetiere = 37 Arten
+      // 26 Vogelarten + 11 Säugetiere + 4 Schnecken = 41 Arten
       const SPECIES_DATA = [
         // 1 - 26: Vogelarten
         {
@@ -1088,18 +1087,97 @@
           backupImgs: [
             commonsFileUrl('Apodemus_sylvaticus.jpg', 800)
           ]
+        },
+
+        // 38 - 41: Schnecken (4 Arten)
+        {
+          id: 'schnecke-01',
+          nr: 38,
+          type: 'snail',
+          categories: ['snails'],
+          name: 'Weinbergschnecke',
+          latin: 'Helix pomatia',
+          statusBadge: 'Geschützte Gehäuseschnecke',
+          isSpecial: false,
+          wikiTitle: 'Weinbergschnecke',
+          sound: 'Lautlos – orientiert sich über Fühler und Tast-/Geruchssinn.',
+          features: [
+            'Größte heimische Gehäuseschnecke mit hellbraunem bis gelblich-braunem Haus',
+            'Steht unter Naturschutz und darf nicht abgesammelt werden',
+            'Besonders nach Regen und in den Morgenstunden unterwegs'
+          ],
+          img: commonsFileUrl('Helix_pomatia_89.jpg', 800),
+          fallbackImg: commonsFileUrl('Helix_pomatia.jpg', 800)
+        },
+        {
+          id: 'schnecke-02',
+          nr: 39,
+          type: 'snail',
+          categories: ['snails'],
+          name: 'Gefleckte Weinbergschnecke',
+          latin: 'Cornu aspersum',
+          statusBadge: 'Dunkleres, gemustertes Haus',
+          isSpecial: false,
+          wikiTitle: 'Gefleckte_Weinbergschnecke',
+          sound: 'Lautlos – häufig bei feuchter Witterung an Mauern, Töpfen und Stauden.',
+          features: [
+            'Etwas kleiner als die heimische Weinbergschnecke',
+            'Auffällig dunkleres, kontrastreich geflecktes bzw. gebändertes Gehäuse',
+            'Im Rheinland und in Siedlungsgärten sehr regelmäßig zu beobachten'
+          ],
+          img: commonsFileUrl('Cornu_aspersum_1.jpg', 800),
+          fallbackImg: commonsFileUrl('Helix_aspersa_01.jpg', 800)
+        },
+        {
+          id: 'schnecke-03',
+          nr: 40,
+          type: 'snail',
+          categories: ['snails', 'special'],
+          name: 'Tigerschnegel',
+          latin: 'Limax maximus',
+          statusBadge: 'Nützling im Garten',
+          isSpecial: true,
+          wikiTitle: 'Tigerschnegel',
+          sound: 'Lautlos – vorwiegend in der Dämmerung und nachts aktiv.',
+          features: [
+            'Große Nacktschnecke (bis 15–20 cm) mit auffälliger Leoparden-/Tigerzeichnung',
+            'Wichtiger Gartenhelfer: frisst abgestorbene Pflanzen, Pilze und Gelege anderer Nacktschnecken',
+            'Schont gesunde Gartenpflanzen und zieht sich tagsüber unter Holz oder Steine zurück'
+          ],
+          img: commonsFileUrl('Limax_maximus_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Limax_maximus.jpg', 800)
+        },
+        {
+          id: 'schnecke-04',
+          nr: 41,
+          type: 'snail',
+          categories: ['snails'],
+          name: 'Spanische / Rote Wegschnecke',
+          latin: 'Arion vulgaris',
+          statusBadge: 'Häufige Nacktschnecke',
+          isSpecial: false,
+          wikiTitle: 'Spanische_Wegschnecke',
+          sound: 'Lautlos – besonders bei feuchtem Wetter und nach Regen aktiv.',
+          features: [
+            'Einfarbig rötlich-braune, orangebraune oder dunkle Nacktschnecke',
+            'Atemloch liegt deutlich sichtbar auf der rechten vorderen Mantelseite',
+            'Beliebte Beute für Igel, Amseln und Tigerschnegel'
+          ],
+          img: commonsFileUrl('Arion_vulgaris_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Arion_lusitanicus_1.jpg', 800)
         }
       ];
 
-      // Laufende Nummerierung von 1 bis 37 sicherstellen
+      // Laufende Nummerierung von 1 bis 41 sicherstellen
       SPECIES_DATA.forEach((item, index) => {
         item.nr = index + 1;
       });
 
       const FILTER_DEFS = [
-        { id: 'all', label: 'Alle (37)' },
+        { id: 'all', label: 'Alle (41)' },
         { id: 'birds', label: 'Vögel (26)' },
         { id: 'mammals', label: 'Säugetiere (11)' },
+        { id: 'snails', label: 'Schnecken (4)' },
         { id: 'meisen-finken-singvoegel', label: 'Meisen, Finken & Singvögel' },
         { id: 'spechte-raben-tauben', label: 'Spechte, Rabenvögel & Tauben' },
         { id: 'sittiche', label: 'Sittiche' },
@@ -1178,13 +1256,20 @@
         const q = searchQuery.trim().toLowerCase();
         if (!q) return true;
 
+        const typeKeyword =
+          item.type === 'mammal'
+            ? 'säugetier säugetiere'
+            : item.type === 'snail'
+            ? 'schnecke schnecken weichtier'
+            : 'vogel vögel';
+
         const haystack = [
           String(item.nr),
           item.name,
           item.latin,
           item.statusBadge,
           item.sound || '',
-          item.type === 'mammal' ? 'säugetier säugetiere' : 'vogel vögel',
+          typeKeyword,
           ...item.features
         ]
           .join(' ')
@@ -1282,7 +1367,7 @@
             }
           }
 
-          const accent = item.type === 'mammal' ? '92400e' : '0f4f35';
+          const accent = item.type === 'mammal' ? '92400e' : item.type === 'snail' ? '0369a1' : '0f4f35';
           imgEl.src = neutralPhotoFallback(item.name, accent);
         });
       }
@@ -1358,11 +1443,16 @@
           badgeRow.className = 'flex flex-wrap items-center gap-1.5';
 
           const groupPill = document.createElement('span');
-          groupPill.textContent = item.type === 'mammal' ? 'Säugetier' : 'Vogel';
-          groupPill.className =
-            item.type === 'mammal'
-              ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900'
-              : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900';
+          if (item.type === 'mammal') {
+            groupPill.textContent = 'Säugetier';
+            groupPill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900';
+          } else if (item.type === 'snail') {
+            groupPill.textContent = 'Schnecke';
+            groupPill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-900';
+          } else {
+            groupPill.textContent = 'Vogel';
+            groupPill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900';
+          }
           badgeRow.appendChild(groupPill);
 
           if (item.statusBadge) {
@@ -1400,7 +1490,7 @@
             soundBox.className = 'mt-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/70 px-3 py-2 text-xs text-stone-800';
 
             const soundLabel = document.createElement('span');
-            soundLabel.textContent = 'Tierlaute: ';
+            soundLabel.textContent = item.type === 'snail' ? 'Hinweis: ' : 'Tierlaute: ';
             soundLabel.className = 'font-bold text-emerald-950';
 
             const soundText = document.createElement('span');
@@ -1422,16 +1512,23 @@
           wikiLink.className =
             'inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 hover:text-emerald-950 hover:underline';
 
-          const soundLink = document.createElement('a');
-          soundLink.href = xenoCantoUrl(item.soundQuery || item.latin || item.name);
-          soundLink.target = '_blank';
-          soundLink.rel = 'noopener noreferrer';
-          soundLink.textContent = 'Stimmaufnahmen (xeno-canto) ↗';
-          soundLink.className =
-            'inline-flex items-center gap-1 text-xs font-semibold text-amber-900 hover:text-amber-950 hover:underline';
-
           cardFooter.appendChild(wikiLink);
-          cardFooter.appendChild(soundLink);
+
+          if (item.soundQuery) {
+            const soundLink = document.createElement('a');
+            soundLink.href = xenoCantoUrl(item.soundQuery || item.latin || item.name);
+            soundLink.target = '_blank';
+            soundLink.rel = 'noopener noreferrer';
+            soundLink.textContent = 'Stimmaufnahmen (xeno-canto) ↗';
+            soundLink.className =
+              'inline-flex items-center gap-1 text-xs font-semibold text-amber-900 hover:text-amber-950 hover:underline';
+            cardFooter.appendChild(soundLink);
+          } else {
+            const silentBadge = document.createElement('span');
+            silentBadge.textContent = 'Lautlos (Weichtier)';
+            silentBadge.className = 'text-xs text-stone-400 font-medium';
+            cardFooter.appendChild(silentBadge);
+          }
 
           body.appendChild(topInfo);
           body.appendChild(cardFooter);
