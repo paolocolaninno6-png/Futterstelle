@@ -1,1 +1,1527 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unsere Vögel &amp; Säugetiere am Futterplatz – Beobachtungsliste</title>
+  <!-- Tailwind CSS für responsives Layout & Abstände -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Grundlegende Typografie und Seitenhintergrund */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f3f5f2;
+      color: #18221d;
+    }
+
+    /* Grüne Kopf- und Fortschrittszone */
+    .hero-green {
+      background: linear-gradient(145deg, #166544 0%, #0f4f35 100%);
+    }
+
+    /* Orangener Druck-Button mit fühlbarem Klick-Feedback */
+    .btn-print {
+      background: linear-gradient(180deg, #f5a623 0%, #e48f0a 100%);
+      box-shadow: 0 3px 0 #b86f00, 0 8px 16px -4px rgba(184, 111, 0, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+    .btn-print:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+    .btn-print:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #b86f00;
+    }
+
+    /* Karten-Übergänge und Markierung für bereits gesehene Arten */
+    .species-card {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .species-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(15, 79, 53, 0.18);
+    }
+    .species-card.is-seen {
+      border-color: #16a34a;
+      background-color: #f4fbf6;
+      box-shadow: 0 8px 20px -10px rgba(22, 163, 74, 0.28);
+    }
+
+    /* Sichtbares, klickbares Abhäk-Kästchen oben rechts auf jeder Karte */
+    .check-box-btn {
+      position: relative;
+      z-index: 15;
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 12px;
+      background-color: #ffffff;
+      border: 2.5px solid #1f2937;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+    }
+    .check-box-btn:hover {
+      border-color: #15803d;
+      background-color: #f0fdf4;
+    }
+    .check-box-btn:active {
+      transform: scale(0.92);
+    }
+    .check-box-btn.is-checked {
+      background-color: #16a34a;
+      border-color: #14532d;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.45);
+    }
+
+    /* Druckansicht für saubere Ausdrucke */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #0f4f35;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      #cardsGrid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      .species-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+      }
+      .card-visual-box {
+        height: 120px !important;
+      }
+      footer {
+        margin-top: 14px !important;
+        border-top: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Oberste Navigations- und Markenleiste -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200/90 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 min-h-14 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button
+          type="button"
+          id="resetViewBtn"
+          title="Filter und Suche zurücksetzen"
+          class="p-2 rounded-xl text-stone-700 hover:bg-stone-100 active:bg-stone-200 transition shrink-0 cursor-pointer"
+          aria-label="Filter und Suche zurücksetzen"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <span class="font-bold text-stone-900 text-sm sm:text-base tracking-tight truncate block">
+          Unsere Vögel &amp; Säugetiere am Futterplatz
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs text-stone-600">
+        <span class="font-semibold text-stone-800">© 2026 Marianne Zutz / Paolo Colaninno</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Druck-Kopfzeile (nur beim Drucken sichtbar) -->
+  <div class="print-only-header hidden">
+    <h1 class="text-lg font-bold text-stone-900">Unsere Vögel &amp; Säugetiere am Futterplatz</h1>
+    <p class="text-xs text-stone-600">Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel &amp; 11 Säugetiere · © 2026 Marianne Zutz / Paolo Colaninno</p>
+  </div>
+
+  <!-- Hauptinhalt -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- 1. Header-Bereich mit Zähler 'GESEHEN 0 / 37' und 'Liste drucken' -->
+    <section class="hero-green rounded-2xl p-4 sm:p-5 text-white shadow-md">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="bg-white/15 border border-white/25 rounded-2xl px-4 py-2.5 text-center min-w-[108px] shrink-0">
+            <div class="text-[10px] font-extrabold tracking-widest uppercase text-emerald-100">GESEHEN</div>
+            <div id="seenCounter" class="text-2xl sm:text-3xl font-extrabold tabular-nums leading-tight">0 / 37</div>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold leading-snug">
+              Unsere Vögel &amp; Säugetiere am Futterplatz
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">
+              Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel &amp; 11 Säugetiere · © 2026 Marianne Zutz / Paolo Colaninno
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="printListBtn"
+          class="no-print btn-print text-stone-950 font-bold text-sm sm:text-base px-5 py-3 rounded-2xl inline-flex items-center justify-center gap-2.5 cursor-pointer shrink-0"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Liste drucken</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Suchfeld mit Löschen-Button sowie Filter-Buttons -->
+    <section class="no-print bg-white rounded-2xl p-3.5 sm:p-4 border border-stone-200/80 shadow-2xs space-y-3">
+      <div class="relative flex items-center">
+        <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-stone-400">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Art, Merkmal, Tierlaut oder Notiz suchen..."
+          class="w-full pl-11 pr-11 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm sm:text-base text-stone-900 placeholder:text-stone-400 focus:outline-none focus:bg-white focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 transition"
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="clearSearchBtn"
+          title="Suchtext löschen"
+          aria-label="Suchtext löschen"
+          class="hidden absolute right-2.5 p-1.5 rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-200/70 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Filter-Leiste -->
+      <div id="filterBar" class="flex flex-wrap items-center gap-2" role="group" aria-label="Arten filtern"></div>
+    </section>
+
+    <!-- 3. Tipp-Kasten mit 'Häkchen zurücksetzen' -->
+    <section class="no-print rounded-2xl bg-amber-50/90 border border-amber-200/90 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <span class="text-xl leading-none select-none mt-0.5" aria-hidden="true">💡</span>
+        <div class="text-xs sm:text-sm text-stone-800 leading-relaxed">
+          <strong class="font-bold text-stone-900">Tipp:</strong> Du kannst jede Art oben rechts auf der Karte abhaken, wenn du sie wieder entdeckst. Dein Fortschritt wird automatisch im Browser gespeichert.
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+        <span id="statusMessage" class="text-xs font-medium text-emerald-800" aria-live="polite"></span>
+        <button
+          type="button"
+          id="resetChecksBtn"
+          class="text-xs sm:text-sm font-bold text-amber-900 underline underline-offset-4 hover:text-amber-950 px-2 py-1 rounded-lg hover:bg-amber-100/80 transition cursor-pointer"
+        >
+          Häkchen zurücksetzen
+        </button>
+      </div>
+    </section>
+
+    <!-- Anzahl- und Statuszeile über dem Kartenraster -->
+    <div class="no-print flex items-center justify-between gap-2 px-1 text-xs sm:text-sm text-stone-600">
+      <span id="visibleCountText" class="font-medium">Zeige 37 von 37 Arten</span>
+      <button
+        type="button"
+        id="showAllLink"
+        class="hidden font-semibold text-emerald-800 hover:text-emerald-950 underline underline-offset-2 cursor-pointer"
+      >
+        Alle 37 Arten anzeigen
+      </button>
+    </div>
+
+    <!-- 4. Kartenraster für alle 37 Arten -->
+    <section id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" aria-label="Beobachtete Arten"></section>
+
+    <!-- Leerer Zustand bei Suchtreffer = 0 -->
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-stone-200 p-8 text-center space-y-2">
+      <p class="text-base font-bold text-stone-900">Keine passende Art gefunden</p>
+      <p class="text-sm text-stone-600">Versuche einen anderen Suchbegriff oder wähle einen anderen Filter aus.</p>
+    </div>
+
+  </main>
+
+  <!-- 5. Fußzeile -->
+  <footer class="bg-white border-t border-stone-200/90 mt-8">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-600">
+      <div class="font-semibold text-stone-800">© 2026 Marianne Zutz / Paolo Colaninno</div>
+      <div>Unsere Vögel &amp; Säugetiere am Futterplatz · 26 Vögel &amp; 11 Säugetiere</div>
+    </div>
+  </footer>
+
+  <!-- Eigenständiges JavaScript für Rendering, Suche, Filter, localStorage und Bild-Fallbacks -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'futterplatz_beobachtungsliste_v7_gesehen';
+
+      /**
+       * Erzeugt eine Bild-URL über Wikimedia Commons Special:FilePath.
+       */
+      function commonsFileUrl(fileName, widthPx) {
+        const encoded = encodeURIComponent(fileName);
+        if (widthPx) {
+          return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encoded + '?width=' + widthPx;
+        }
+        return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encoded;
+      }
+
+      /**
+       * Erzeugt die URL zur deutschsprachigen Wikipedia.
+       */
+      function wikiDeUrl(articleTitle) {
+        return 'https://de.wikipedia.org/wiki/' + encodeURIComponent(String(articleTitle || '').replace(/ /g, '_'));
+      }
+
+      /**
+       * Erzeugt die Such-URL zu xeno-canto für Stimmaufnahmen.
+       */
+      function xenoCantoUrl(queryText) {
+        const cleanQuery = String(queryText || '')
+          .replace(/\s*\(.*?\)\s*/g, ' ')
+          .replace(/\s*\(\?\)\s*/g, ' ')
+          .trim();
+        return 'https://xeno-canto.org/explore?query=' + encodeURIComponent(cleanQuery);
+      }
+
+      /**
+       * Neutraler Foto-Fallback ohne Cartoon-Symbole, falls externe Bilder nicht laden.
+       */
+      function neutralPhotoFallback(label, accentHex) {
+        const cleanLabel = encodeURIComponent(label || 'Naturbeobachtung');
+        const accent = String(accentHex || '166544').replace('#', '');
+        return 'https://placehold.co/800x480/e8ede9/' + accent + '?text=' + cleanLabel;
+      }
+
+      // 26 Vogelarten + 11 Säugetiere = 37 Arten
+      const SPECIES_DATA = [
+        // 1 - 26: Vogelarten
+        {
+          id: 'vogel-01',
+          nr: 1,
+          type: 'bird',
+          categories: ['birds', 'spechte-raben-tauben'],
+          name: 'Fächertaube',
+          latin: 'Columba livia f. domestica',
+          statusBadge: 'Zier- bzw. Rassetaube',
+          isSpecial: false,
+          wikiTitle: 'Pfauentaube',
+          soundQuery: 'Columba livia',
+          sound: 'Leises, gurrendes „ru-ru“ oder „kruck-kruck“, besonders bei Balz und Kontakt am Boden.',
+          features: [
+            'Auffälliger, breit aufgefächerter Schwanz mit vielen Steuerfedern',
+            'Stolz aufgerichtete Brust und oft helles Gefieder',
+            'Sucht gern am Boden unter dem Futterhaus nach Körnern'
+          ],
+          img: commonsFileUrl('Fantail_pigeon.jpg', 800),
+          fallbackImg: commonsFileUrl('Columba_livia.jpg', 800)
+        },
+        {
+          id: 'vogel-02',
+          nr: 2,
+          type: 'bird',
+          categories: ['birds', 'spechte-raben-tauben'],
+          name: 'Krähe',
+          latin: 'Corvus corone',
+          statusBadge: 'Rabenkrähe am Platz',
+          isSpecial: false,
+          wikiTitle: 'Rabenkrähe',
+          soundQuery: 'Corvus corone',
+          sound: 'Raues, krächzendes „kraa“ oder „kräh“, oft in kurzen Reihen mit leicht variierender Tonhöhe.',
+          features: [
+            'Kräftiger Schnabel und durchgehend dunkles Gefieder',
+            'Aufmerksam und klug beim Aufsammeln größerer Futterstücke',
+            'Deutlich größer als Amsel oder Star'
+          ],
+          img: commonsFileUrl('Corvus_corone_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Corvus-corone-corone-01.jpg', 800)
+        },
+        {
+          id: 'vogel-03',
+          nr: 3,
+          type: 'bird',
+          categories: ['birds', 'spechte-raben-tauben'],
+          name: 'Elster',
+          latin: 'Pica pica',
+          statusBadge: 'Schwarz-weißer Rabenvogel',
+          isSpecial: false,
+          wikiTitle: 'Elster',
+          soundQuery: 'Pica pica',
+          sound: 'Schnatterndes, ratterndes „schack-schack-schack“ oder „tschak“, oft als Warn- und Kontaktruf.',
+          features: [
+            'Kontrastreiches schwarz-weißes Gefieder mit blaugrünem Schimmer',
+            'Sehr langer Stufenschwanz und lebhaftes Auftreten',
+            'Oft durch charakteristische Rufe im Garten angekündigt'
+          ],
+          img: commonsFileUrl('Common_magpie_(Pica_pica).jpg', 800),
+          fallbackImg: commonsFileUrl('Eurasian_magpie_(Pica_pica).jpg', 800),
+          backupImgs: [
+            commonsFileUrl('Pica_pica_(Germany,Heidelberg).jpg', 800),
+            commonsFileUrl('Pica_pica1.jpg', 800)
+          ]
+        },
+        {
+          id: 'vogel-04',
+          nr: 4,
+          type: 'bird',
+          categories: ['birds', 'spechte-raben-tauben'],
+          name: 'Eichelhäher',
+          latin: 'Garrulus glandarius',
+          statusBadge: 'Heimlicher Gartenbesucher',
+          isSpecial: false,
+          wikiTitle: 'Eichelhäher',
+          soundQuery: 'Garrulus glandarius',
+          sound: 'Gekreischtes, raues „krätsch“ oder „schrää“; imitiert gelegentlich auch andere Vögel oder Greifvögel.',
+          features: [
+            'Rötlichbraunes Gefieder, weißer Bürzel und schwarzer Bartstreif',
+            'Auffällig blau-schwarz gebänderte Flügeldecken',
+            'Mag Erdnüsse, Eicheln und größere Futterbrocken'
+          ],
+          img: commonsFileUrl('Garrulus_glandarius_1_Luc_Viatour.jpg', 800),
+          fallbackImg: commonsFileUrl('Garrulus_glandarius.jpg', 800)
+        },
+        {
+          id: 'vogel-05',
+          nr: 5,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Amsel',
+          latin: 'Turdus merula',
+          statusBadge: 'Stammgast am Boden',
+          isSpecial: false,
+          wikiTitle: 'Amsel',
+          soundQuery: 'Turdus merula',
+          sound: 'Melodischer, flötender Gesang; bei Störung scharfes „tix-tix-tix“ und abendliches „düh-düh-düh“.',
+          features: [
+            'Männchen tiefschwarz mit gelborangem Schnabel und Augenring',
+            'Weibchen dunkelbraun mit hellerer, leicht gefleckter Brust',
+            'Sucht gern am Boden nach Haferflocken, Rosinen oder Obst'
+          ],
+          img: commonsFileUrl('Turdusmerula.jpg', 800),
+          fallbackImg: commonsFileUrl('Turdus_merula.jpg', 800)
+        },
+        {
+          id: 'vogel-06',
+          nr: 6,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Kohlmeise',
+          latin: 'Parus major',
+          statusBadge: 'Häufige Meise',
+          isSpecial: false,
+          wikiTitle: 'Kohlmeise',
+          soundQuery: 'Parus major',
+          sound: 'Zweifacher oder dreifacher Ruf wie „zi-zi-dä“; Gesang oft ein metallisches „ti-ti-tü“ oder „zi-zi-bä“.',
+          features: [
+            'Schwarze Kopfplatte, weiße Wangen und gelbe Unterseite',
+            'Charakteristischer dunkler Mittelstreif („Krawatte“) auf dem Bauch',
+            'Regelmäßig an Meisenknödeln und Sonnenblumenkernen'
+          ],
+          img: commonsFileUrl('Parus_major_g1.jpg', 800),
+          fallbackImg: commonsFileUrl('Parus_major.jpg', 800)
+        },
+        {
+          id: 'vogel-07',
+          nr: 7,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Blaumeise',
+          latin: 'Cyanistes caeruleus',
+          statusBadge: 'Wendiger Akrobat',
+          isSpecial: false,
+          wikiTitle: 'Blaumeise',
+          soundQuery: 'Cyanistes caeruleus',
+          sound: 'Feines „zi-zi-düdüdü“ und klirrendes Gezwitscher; oft höher und schneller als bei der Kohlmeise.',
+          features: [
+            'Zierliche Gestalt mit leuchtend blauer Kopfkappe und weißen Wangen',
+            'Schwefelgelbe Brust und feiner dunkler Augenstreif',
+            'Turnt geschickt auch kopfüber an Futterspendern'
+          ],
+          img: commonsFileUrl('Cyanistes_caeruleus.jpg', 800),
+          fallbackImg: commonsFileUrl('Cyanistes_caeruleus_I.jpg', 800)
+        },
+        {
+          id: 'vogel-08',
+          nr: 8,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Buchfink',
+          latin: 'Fringilla coelebs',
+          statusBadge: 'Fink am Futterplatz',
+          isSpecial: false,
+          wikiTitle: 'Buchfink',
+          soundQuery: 'Fringilla coelebs',
+          sound: 'Klarer „pink“- oder „fink“-Ruf; Gesang beginnt strophig und fällt zum Ende hin schwungvoll ab („Finkenschlag“).',
+          features: [
+            'Auffällige weiße Flügelbinden und weiße äußere Schwanzfedern',
+            'Männchen mit blaugrauem Scheitel und rötlichbrauner Brust',
+            'Sucht heruntergefallene Saaten häufig unter dem Futterplatz'
+          ],
+          img: commonsFileUrl('Fringilla_coelebs.jpg', 800),
+          fallbackImg: commonsFileUrl('Chaffinch_(Fringilla_coelebs).jpg', 800)
+        },
+        {
+          id: 'vogel-09',
+          nr: 9,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Schwanzmeise',
+          latin: 'Aegithalos caudatus',
+          statusBadge: 'Langschwänziger Truppvogel',
+          isSpecial: false,
+          wikiTitle: 'Schwanzmeise',
+          soundQuery: 'Aegithalos caudatus',
+          sound: 'Leises, hohes „srih“ oder „si-si-si“ sowie ein schnurrendes „zerrr“, das den Trupp zusammenhält.',
+          features: [
+            'Kugeliger Kleinvogel mit extrem langem Schwanz',
+            'Flauschiges schwarz-weiß-rosa Gefieder',
+            'Oft in kleinen, lebhaften Gruppen unterwegs'
+          ],
+          img: commonsFileUrl('Aegithalos_caudatus_side-on.jpg', 800),
+          fallbackImg: commonsFileUrl('Aegithalos_caudatus.jpg', 800)
+        },
+        {
+          id: 'vogel-10',
+          nr: 10,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Baumläufer',
+          latin: 'Certhia brachydactyla / C. familiaris',
+          statusBadge: 'Notiz: „Baumläufer“',
+          isSpecial: false,
+          wikiTitle: 'Gartenbaumläufer',
+          soundQuery: 'Certhia brachydactyla',
+          sound: 'Feine, hohe „sri“- oder „sit“-Laute; beim Gartenbaumläufer oft ein klangvolles „ti-ti-ti-terüüt“.',
+          features: [
+            'Rindenbraun gemusterte Oberseite und helle Unterseite',
+            'Feiner, abwärts gebogener Schnabel',
+            'Klettert ruckartig in Spiralen Baumstämme hinauf'
+          ],
+          img: commonsFileUrl('Certhia_brachydactyla.jpg', 800),
+          fallbackImg: commonsFileUrl('Certhia_familiaris.jpg', 800)
+        },
+        {
+          id: 'vogel-11',
+          nr: 11,
+          type: 'bird',
+          categories: ['birds', 'spechte-raben-tauben'],
+          name: 'Buntspecht (groß)',
+          latin: 'Dendrocopos major',
+          statusBadge: 'Notiz: „großer Specht Bunt“',
+          isSpecial: false,
+          wikiTitle: 'Buntspecht',
+          soundQuery: 'Dendrocopos major',
+          sound: 'Scharfes „kick“ oder „kix“ und lautes, kurzes Trommeln (etwa 1–1,5 Sekunden) an trockenem Holz.',
+          features: [
+            'Amselgroß mit kontrastreichem schwarz-weißem Gefieder',
+            'Roter Unterbauch (und roter Nackenfleck beim Männchen)',
+            'Nutzt gern Fettfutter, Nüsse und Meisenknödel'
+          ],
+          img: commonsFileUrl('DendrocoposMajor.jpg', 800),
+          fallbackImg: commonsFileUrl('Dendrocopos_major-2c.jpg', 800)
+        },
+        {
+          id: 'vogel-12',
+          nr: 12,
+          type: 'bird',
+          categories: ['birds', 'spechte-raben-tauben'],
+          name: 'Kleinspecht',
+          latin: 'Dryobates minor',
+          statusBadge: 'Notiz: „kleiner Specht Bunt“',
+          isSpecial: false,
+          wikiTitle: 'Kleinspecht',
+          soundQuery: 'Dryobates minor',
+          sound: 'Hohes, gereihtes „ki-ki-ki-ki“ und feines, schnelles Trommeln, das etwas länger als beim Buntspecht wirkt.',
+          features: [
+            'Nur etwa sperlingsgroß – deutlich kleiner als der Buntspecht',
+            'Zebraartig schwarz-weiß gebänderter Rücken ohne roten Unterbauch',
+            'Männchen mit roter Scheitelkappe'
+          ],
+          img: commonsFileUrl('Dryobates_minor_448155670.jpg', 800),
+          fallbackImg: commonsFileUrl('Dryobates_minor.jpg', 800)
+        },
+        {
+          id: 'vogel-13',
+          nr: 13,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Kleiber',
+          latin: 'Sitta europaea',
+          statusBadge: 'Kopfüber-Kletterer',
+          isSpecial: false,
+          wikiTitle: 'Kleiber',
+          soundQuery: 'Sitta europaea',
+          sound: 'Laute, helle „twit“- oder „tüüt“-Rufe sowie rasche Trillerreihen („düdüdüdü“).',
+          features: [
+            'Blaugraue Oberseite, rostbraune Unterseite und schwarzer Augenstreif',
+            'Kräftiger, gerader Schnabel zum Knacken von Kernen',
+            'Kann mühelos kopfüber Baumstämme hinablaufen'
+          ],
+          img: commonsFileUrl('Sitta_europaea.jpg', 800),
+          fallbackImg: commonsFileUrl('Sitta_europaea_europaea.JPG', 800)
+        },
+        {
+          id: 'vogel-14',
+          nr: 14,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Kernbeißer',
+          latin: 'Coccothraustes coccothraustes',
+          statusBadge: 'Kräftiger Kerneknacker',
+          isSpecial: false,
+          wikiTitle: 'Kernbeißer',
+          soundQuery: 'Coccothraustes coccothraustes',
+          sound: 'Scharfes, metallisches „zit“ oder „tzik“, meist im Flug oder beim Auffliegen zu hören.',
+          features: [
+            'Auffallend dicker, kräftiger Kegelschnabel',
+            'Warmbraunes Gefieder, schwarzer Kehllatz und kurzer Schwanz',
+            'Wirkt durch Kopf und Schnabel besonders stämmig'
+          ],
+          img: commonsFileUrl('Coccothraustes_coccothraustes.jpg', 800),
+          fallbackImg: commonsFileUrl('Coccothraustes_coccothraustes_1_(Marek_Szczepanek).jpg', 800)
+        },
+        {
+          id: 'vogel-15',
+          nr: 15,
+          type: 'bird',
+          categories: ['birds', 'sittiche'],
+          name: 'Halsbandsittich',
+          latin: 'Psittacula krameri',
+          statusBadge: 'Grüner Sittich',
+          isSpecial: false,
+          wikiTitle: 'Halsbandsittich',
+          soundQuery: 'Psittacula krameri',
+          sound: 'Laute, schrille, kreischende „kriää“- oder „kiek“-Rufe, oft schon von weitem im Flug hörbar.',
+          features: [
+            'Leuchtend grünes Gefieder, roter Schnabel und langer Schwanz',
+            'Männchen mit schwarz-rosa Halsband',
+            'Oft durch laute, schrille Flugrufe erkennbar'
+          ],
+          img: commonsFileUrl('Psittacula.jpg', 800),
+          fallbackImg: commonsFileUrl('Psittacula_krameri.jpg', 800)
+        },
+        {
+          id: 'vogel-16',
+          nr: 16,
+          type: 'bird',
+          categories: ['birds', 'sittiche'],
+          name: 'Alexandersittich',
+          latin: 'Psittacula eupatria',
+          statusBadge: 'Notiz: „Alexander sittich“',
+          isSpecial: false,
+          wikiTitle: 'Großer Alexandersittich',
+          soundQuery: 'Psittacula eupatria',
+          sound: 'Tieferes, voluminöses Kreischen und krächzende Rufe, kräftiger als beim Halsbandsittich.',
+          features: [
+            'Deutlich größer und kräftiger als der Halsbandsittich',
+            'Dunkelroter Schulterfleck auf den Flügeldecken',
+            'Sehr massiger, leuchtend roter Schnabel'
+          ],
+          img: commonsFileUrl('Psittacula_eupatria_-_Bird_Kingdom.jpg', 800),
+          fallbackImg: commonsFileUrl('Psittacula_eupatria.jpg', 800)
+        },
+        {
+          id: 'vogel-17',
+          nr: 17,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Grünfink',
+          latin: 'Chloris chloris',
+          statusBadge: 'Gelbgrüner Fink',
+          isSpecial: false,
+          wikiTitle: 'Grünfink',
+          soundQuery: 'Chloris chloris',
+          sound: 'Ziehendes „djüü“ oder „schwii“ und ein charakteristisches, trillerndes „dschrrrr“ im Gesang.',
+          features: [
+            'Olivgrünes bis gelbgrünes Gefieder und heller Kegelschnabel',
+            'Gelbe Abzeichen an Flügelkanten und Schwanzseiten',
+            'Verweilt oft lange direkt an der Futterstelle'
+          ],
+          img: commonsFileUrl('Chloris_chloris.jpg', 800),
+          fallbackImg: commonsFileUrl('Chloris_chloris_female.jpg', 800)
+        },
+        {
+          id: 'vogel-18',
+          nr: 18,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Stieglitz / Distelfink',
+          latin: 'Carduelis carduelis',
+          statusBadge: 'Notiz: „Stieglitz / Distelfink“',
+          isSpecial: false,
+          wikiTitle: 'Stieglitz',
+          soundQuery: 'Carduelis carduelis',
+          sound: 'Perlendes, melodisches „stiglitt“ oder „zwick-zwick“ mit fließendem Gezwitscher.',
+          features: [
+            'Rote Gesichtsmaske, weiß-schwarzes Kopfmuster und gelbe Flügelbinde',
+            'Beide Namen auf dem Zettel vermerkt',
+            'Mag feine Saaten wie Distel- und Sonnenblumenkerne'
+          ],
+          img: commonsFileUrl('Carduelis_carduelis_close_up.jpg', 800),
+          fallbackImg: commonsFileUrl('Carduelis_Carduelis.jpg', 800)
+        },
+        {
+          id: 'vogel-19',
+          nr: 19,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Zaunkönig',
+          latin: 'Troglodytes troglodytes',
+          statusBadge: 'Winziger Buschschlüpfer',
+          isSpecial: false,
+          wikiTitle: 'Zaunkönig',
+          soundQuery: 'Troglodytes troglodytes',
+          sound: 'Hartes, ratterndes „zerrr“ oder „tick-tick“; Gesang ist erstaunlich laut, perlend und trillerreich.',
+          features: [
+            'Sehr kleiner, rundlicher Braunvogel mit feiner Querbänderung',
+            'Meist steil aufgerichtetes Schwänzchen',
+            'Schlüpft flink durch Hecken und Sträucher in Bodennähe'
+          ],
+          img: commonsFileUrl('Troglodytes_troglodytes_106414401.jpg', 800),
+          fallbackImg: commonsFileUrl('Troglodytes_troglodytes.jpg', 800)
+        },
+        {
+          id: 'vogel-20',
+          nr: 20,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Zilpzalp',
+          latin: 'Phylloscopus collybita',
+          statusBadge: 'Notiz: „Zip-Zalp“',
+          isSpecial: false,
+          wikiTitle: 'Zilpzalp',
+          soundQuery: 'Phylloscopus collybita',
+          sound: 'Namensgebender Gesang „zilp-zalp-zilp-zalp“ in wechselndem Tempo; Kontaktruf ist ein fragendes „hüid“.',
+          features: [
+            'Schlanker, unauffälliger grünlich-brauner Laubsänger',
+            'Heller Überaugenstreif und dunkle Beine',
+            'Bekannt für seinen zweisilbigen Ruf („zilp-zalp“)'
+          ],
+          img: commonsFileUrl('Chiffchaff_(Phylloscopus_collybita).jpg', 800),
+          fallbackImg: commonsFileUrl('Phylloscopus_collybita_1.jpg', 800)
+        },
+        {
+          id: 'vogel-21',
+          nr: 21,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Wintergoldhähnchen',
+          latin: 'Regulus regulus',
+          statusBadge: 'Kleinster heimischer Vogel',
+          isSpecial: false,
+          wikiTitle: 'Wintergoldhähnchen',
+          soundQuery: 'Regulus regulus',
+          sound: 'Sehr hohe, feine „si-si-si“-Laute, die für manche Ohren kaum wahrnehmbar sind.',
+          features: [
+            'Winzig (rund 9 cm) mit olivgrünem Gefieder',
+            'Gelber Scheitelstreif (in der Mitte orange beim Männchen)',
+            'Sehr beweglich in Gehölzen und an Fettfutter'
+          ],
+          img: commonsFileUrl('Regulus_regulus_(45763847044).jpg', 800),
+          fallbackImg: commonsFileUrl('Regulus_regulus.jpg', 800)
+        },
+        {
+          id: 'vogel-22',
+          nr: 22,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Sumpfmeise',
+          latin: 'Poecile palustris',
+          statusBadge: 'Oben rechts notiert',
+          isSpecial: false,
+          wikiTitle: 'Sumpfmeise',
+          soundQuery: 'Poecile palustris',
+          sound: 'Explosives „pitsche“ oder „pjäh“ sowie ein helles „zi-zi-dä“.',
+          features: [
+            'Glänzend schwarze Kappe ohne weißen Nackenfleck',
+            'Graubrauner Rücken und einfarbig helle Wangen',
+            'Kleiner dunkler Kinnfleck; kein heller Flügelstreif'
+          ],
+          img: commonsFileUrl('Poecile_palustris_(8234707772).jpg', 800),
+          fallbackImg: commonsFileUrl('Poecile_palustris_I.jpg', 800)
+        },
+        {
+          id: 'vogel-23',
+          nr: 23,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel', 'special'],
+          name: 'Dompfaff',
+          latin: 'Pyrrhula pyrrhula',
+          statusBadge: '(nicht mehr da)',
+          isSpecial: true,
+          wikiTitle: 'Gimpel_(Vogel)',
+          soundQuery: 'Pyrrhula pyrrhula',
+          sound: 'Weiches, melancholisch klingendes „djü“ oder „pjü“; Gesang ist ein leises Knarren und Flöten.',
+          features: [
+            'Schwarze Kappe, kräftiger schwarzer Schnabel und weißer Bürzel',
+            'Männchen mit leuchtend roter Brust, Weibchen zart rosabraun',
+            'Zettel-Vermerk: „(nicht mehr da)“'
+          ],
+          img: commonsFileUrl('Pyrrhula_pyrrhula.JPG', 800),
+          fallbackImg: commonsFileUrl('Pyrrhula_pyrrhula_-France_-male-8.jpg', 800)
+        },
+        {
+          id: 'vogel-24',
+          nr: 24,
+          type: 'bird',
+          categories: ['birds', 'spechte-raben-tauben'],
+          name: 'Ringeltaube',
+          latin: 'Columba palumbus',
+          statusBadge: 'Größte heimische Taube',
+          isSpecial: false,
+          wikiTitle: 'Ringeltaube',
+          soundQuery: 'Columba palumbus',
+          sound: 'Rhythmisches Gurren „ru-ru-ru-ru-ru“ (oft fünfsilbig betont: „du-du-dü-du-du“).',
+          features: [
+            'Größte heimische Taube mit blaugrauem bis grauem Gefieder',
+            'Weißer Halsfleck beidseits und weinrot/rosafarbene Brust',
+            'Auffällige weiße Flügelbinden besonders im Flug erkennbar'
+          ],
+          img: commonsFileUrl('Columba_palumbus_-_Wood_pigeon.jpg', 800),
+          fallbackImg: commonsFileUrl('Columba_palumbus_1.jpg', 800)
+        },
+        {
+          id: 'vogel-25',
+          nr: 25,
+          type: 'bird',
+          categories: ['birds', 'meisen-finken-singvoegel'],
+          name: 'Rotkehlchen',
+          latin: 'Erithacus rubecula',
+          statusBadge: 'Rotorange Brust',
+          isSpecial: false,
+          wikiTitle: 'Rotkehlchen',
+          soundQuery: 'Erithacus rubecula',
+          sound: 'Perlendes, wehmütiges Gesangsmotiv; Warn- und Kontaktruf ist ein scharfes „tick-tick-tick“.',
+          features: [
+            'Rundlicher Singvogel mit leuchtend rotorangefarbenem Gesicht und Brustlatz',
+            'Graubraune Oberseite und große, dunkle Augen',
+            'Sucht oft bodennah oder in Gebüsch- und Futterplatznähe'
+          ],
+          img: commonsFileUrl('Erithacus_rubecula_with_cocked_head.jpg', 800),
+          fallbackImg: commonsFileUrl('Erithacus_rubecula.jpg', 800),
+          backupImgs: [
+            commonsFileUrl('European_robin_(Erithacus_rubecula).jpg', 800)
+          ]
+        },
+        {
+          id: 'vogel-26',
+          nr: 26,
+          type: 'bird',
+          categories: ['birds', 'special'],
+          name: 'Kauz',
+          latin: 'Strix aluco',
+          statusBadge: 'Dämmerungs- & Nachtvogel',
+          isSpecial: true,
+          wikiTitle: 'Waldkauz',
+          soundQuery: 'Strix aluco',
+          sound: 'Männchen ruft „hu – hu-hu – huuuuh“ mit vibrierendem Ende; Weibchen oft ein scharfes „kiwitt“.',
+          features: [
+            'Rundlicher Kopf ohne Federohren und dunkle Augen',
+            'Braun- oder graugemustertes Gefieder',
+            'Dämmerungs- und nachtaktiv, oft in baumreichen Gärten oder Parks'
+          ],
+          img: commonsFileUrl('Strix_aluco_1.jpg', 800),
+          fallbackImg: commonsFileUrl('Strix_aluco_(Marek_Szczepanek).jpg', 800),
+          backupImgs: [
+            commonsFileUrl('Tawny_owl_(Strix_aluco).jpg', 800)
+          ]
+        },
+
+        // 27 - 37: Säugetiere (11 Arten)
+        {
+          id: 'saeuger-01',
+          nr: 27,
+          type: 'mammal',
+          categories: ['mammals', 'special'],
+          name: 'Eichhörnchen (Rot / Schwarz)',
+          latin: 'Sciurus vulgaris',
+          statusBadge: 'weniger geworden',
+          isSpecial: true,
+          wikiTitle: 'Eichhörnchen',
+          soundQuery: 'Sciurus vulgaris',
+          sound: 'Meist leise; bei Erregung ein schnalzendes oder knurrendes „tschuk-tschuk“ bzw. „gackern“.',
+          features: [
+            'Vermerk: „weniger geworden“',
+            'Buschiger Schwanz; rotbraune oder dunkle/schwarze Farbvariante',
+            'Flink auf Bäumen, an Futterstellen und bei der Futtersuche'
+          ],
+          img: commonsFileUrl('Sciurus_vulgaris_186868985.jpg', 800),
+          fallbackImg: commonsFileUrl('Eichhörnchen_1.jpg', 800)
+        },
+        {
+          id: 'saeuger-02',
+          nr: 28,
+          type: 'mammal',
+          categories: ['mammals', 'special'],
+          name: 'Igel',
+          latin: 'Erinaceus europaeus',
+          statusBadge: 'selten',
+          isSpecial: true,
+          wikiTitle: 'Braunbrustigel',
+          soundQuery: 'Erinaceus europaeus',
+          sound: 'Deutliches Schnaufen, Prusten und Schmatzen bei der Futtersuche; bei Bedrängung kurzes Fauchen.',
+          features: [
+            'Vermerk: „selten“',
+            'Stachelkleid und rundlicher Körperbau',
+            'Meist in der Dämmerung oder nachts in Hecken und Laubhaufen'
+          ],
+          img: commonsFileUrl('Erinaceus_europaeus_(Linnaeus,_1758).jpg', 800),
+          fallbackImg: commonsFileUrl('Erinaceus_europaeus.jpg', 800)
+        },
+        {
+          id: 'saeuger-03',
+          nr: 29,
+          type: 'mammal',
+          categories: ['mammals', 'special'],
+          name: 'Kaninchen',
+          latin: 'Oryctolagus cuniculus',
+          statusBadge: 'selten',
+          isSpecial: true,
+          wikiTitle: 'Wildkaninchen',
+          soundQuery: 'Oryctolagus cuniculus',
+          sound: 'Meist still; bei Gefahr klopft es laut mit den Hinterläufen auf den Boden, selten leises Quieken.',
+          features: [
+            'Vermerk: „selten“',
+            'Etwas kleiner als Feldhasen mit kürzeren Ohren ohne schwarze Spitzen',
+            'Oft in Gruppen nahe Unterschlüpfen und Bauen'
+          ],
+          img: commonsFileUrl('Oryctolagus_cuniculus_(Germany,Norderney).jpg', 800),
+          fallbackImg: commonsFileUrl('Oryctolagus_cuniculus.jpg', 800)
+        },
+        {
+          id: 'saeuger-04',
+          nr: 30,
+          type: 'mammal',
+          categories: ['mammals', 'special'],
+          name: 'Iltis',
+          latin: 'Mustela putorius',
+          statusBadge: 'sehr selten',
+          isSpecial: true,
+          wikiTitle: 'Europäischer_Iltis',
+          soundQuery: 'Mustela putorius',
+          sound: 'Selten hörbar; bei Aufregung oder Streit ein heiseres Kreischen, Zischen oder dumpfes Knurren.',
+          features: [
+            'Vermerk: „sehr selten“',
+            'Dunkelbraunes bis fast schwarzes Fell mit heller Gesichtsmaske',
+            'Langer Körper, kurze Beine; eher scheu und dämmerungs-/nachtaktiv'
+          ],
+          img: commonsFileUrl('Mustela_putorius-1.jpg', 800),
+          fallbackImg: commonsFileUrl('Mustela_putorius.jpg', 800)
+        },
+        {
+          id: 'saeuger-05',
+          nr: 31,
+          type: 'mammal',
+          categories: ['mammals', 'special'],
+          name: 'Steinmarder',
+          latin: 'Martes foina',
+          statusBadge: 'eher vorhanden',
+          isSpecial: true,
+          wikiTitle: 'Steinmarder',
+          soundQuery: 'Martes foina',
+          sound: 'Besonders nachts teils scharfes Keckern, Kreischen oder glucksende/knurrende Laute.',
+          features: [
+            'Vermerk: „eher vorhanden“',
+            'Braunes Fell, weißer Kehlfleck (oft gegabelt) und buschiger Schwanz',
+            'Typisch in Siedlungs- und Hofnähe sowie an Schuppen/Dächern'
+          ],
+          img: commonsFileUrl('Martes_foina_Poland.jpg', 800),
+          fallbackImg: commonsFileUrl('Martes_foina_398534794.jpg', 800)
+        },
+        {
+          id: 'saeuger-06',
+          nr: 32,
+          type: 'mammal',
+          categories: ['mammals', 'special'],
+          name: 'Zwergfledermaus (?)',
+          latin: 'Pipistrellus pipistrellus',
+          statusBadge: 'unsicher / Fragezeichen',
+          isSpecial: true,
+          wikiTitle: 'Zwergfledermaus',
+          soundQuery: 'Pipistrellus pipistrellus',
+          sound: 'Ultraschall-Rufe (für das menschliche Ohr meist unhörbar), manchmal feines „Zirpen“ in Quartiernähe.',
+          features: [
+            'Vermerk: „unsicher / Fragezeichen“',
+            'Sehr klein und wendig besonders in der Abenddämmerung',
+            'Bestimmung im Flug oft nur vermutet'
+          ],
+          img: commonsFileUrl('Pipistrellus_pipistrellus_001.jpg', 800),
+          fallbackImg: commonsFileUrl('Pipistrellus-pipistrellus.jpg', 800)
+        },
+        {
+          id: 'saeuger-07',
+          nr: 33,
+          type: 'mammal',
+          categories: ['mammals'],
+          name: 'Katzen',
+          latin: 'Felis catus',
+          statusBadge: 'Garten- & Hofbesucher',
+          isSpecial: false,
+          wikiTitle: 'Hauskatze',
+          soundQuery: 'Felis catus',
+          sound: 'Miauen, Gurren, Schnurren sowie Fauchen oder Knurren bei Revier- oder Futterkonflikten.',
+          features: [
+            'Haus- oder Freigängerkatzen in Garten und Hof',
+            'Schleichen oft leise durch Büsche oder beobachten von erhöhten Plätzen',
+            'Wichtiger Faktor am Futterplatz im Blick behalten'
+          ],
+          img: commonsFileUrl('Felis_catus-cat_on_snow.jpg', 800),
+          fallbackImg: commonsFileUrl('Felis_catus.jpg', 800)
+        },
+        {
+          id: 'saeuger-08',
+          nr: 34,
+          type: 'mammal',
+          categories: ['mammals'],
+          name: 'Fuchs',
+          latin: 'Vulpes vulpes',
+          statusBadge: 'Dämmerungs- & Nachtgast',
+          isSpecial: false,
+          wikiTitle: 'Rotfuchs',
+          soundQuery: 'Vulpes vulpes',
+          sound: 'Besonders in der Dämmerung und Paarungszeit heiseres Bellen („kläffen“) oder kreischende Rufe.',
+          features: [
+            'Rotbraunes Fell, schmale Schnauze und buschige Rute mit meist heller Spitze',
+            'Häufig in den Abend- oder frühen Morgenstunden unterwegs',
+            'Gelegentlicher Besucher rund um Hof, Hecken und Garten'
+          ],
+          img: commonsFileUrl('Vulpes-vulpes.jpg', 800),
+          fallbackImg: commonsFileUrl('Vulpes_vulpes_-_Nostromo-io.jpg', 800)
+        },
+        {
+          id: 'saeuger-09',
+          nr: 35,
+          type: 'mammal',
+          categories: ['mammals', 'special'],
+          name: 'Wanderratte',
+          latin: 'Rattus norvegicus',
+          statusBadge: 'Nachts & dämmerungsaktiv',
+          isSpecial: true,
+          wikiTitle: 'Wanderratte',
+          soundQuery: 'Rattus norvegicus',
+          sound: 'Leises Rascheln und Nagen; bei Streit oder Stress hohes Piepsen bzw. Quieken.',
+          features: [
+            'Stumpfe Schnauze, relativ kleine Ohren und dicker, langer Schwanz',
+            'Oft nachts oder in der Dämmerung an Futterstellen unterwegs',
+            'Häufig in Garten-, Hof- oder Kanalnähe anzutreffen'
+          ],
+          img: commonsFileUrl('Rattus_norvegicus_1.jpg', 800),
+          fallbackImg: commonsFileUrl('Brown_rat_(Rattus_norvegicus).jpg', 800),
+          backupImgs: [
+            commonsFileUrl('Rattus_norvegicus.jpg', 800)
+          ]
+        },
+        {
+          id: 'saeuger-10',
+          nr: 36,
+          type: 'mammal',
+          categories: ['mammals'],
+          name: 'Hausmaus',
+          latin: 'Mus musculus',
+          statusBadge: 'Klein & flink',
+          isSpecial: false,
+          wikiTitle: 'Hausmaus',
+          soundQuery: 'Mus musculus',
+          sound: 'Zartes, hohes Piepsen und feines Rascheln beim Huschen oder Knabbern.',
+          features: [
+            'Klein, graubraun gefärbt mit großen Ohren und langem, dünnem Schwanz',
+            'Oft in Gebäude-, Schuppen- oder Futterplatznähe',
+            'Flitzt rasch entlang von Mauern, Kanten und Verstecken'
+          ],
+          img: commonsFileUrl('Mus_musculus_1.jpg', 800),
+          fallbackImg: commonsFileUrl('House_mouse.jpg', 800),
+          backupImgs: [
+            commonsFileUrl('Mus_musculus.jpg', 800)
+          ]
+        },
+        {
+          id: 'saeuger-11',
+          nr: 37,
+          type: 'mammal',
+          categories: ['mammals'],
+          name: 'Waldmaus',
+          latin: 'Apodemus sylvaticus',
+          statusBadge: 'Warmbrauner Rücken',
+          isSpecial: false,
+          wikiTitle: 'Waldmaus',
+          soundQuery: 'Apodemus sylvaticus',
+          sound: 'Meist leises Rascheln im Laub oder an Stängeln; bei Aufregung kurzes, feines Piepsen.',
+          features: [
+            'Warmbrauner Rücken, helle/weißliche Bauchseite und große schwarze Augen',
+            'Relativ große Ohren und langer Schwanz',
+            'Häufiger in Gärten, Hecken und naturnahen Bereichen'
+          ],
+          img: commonsFileUrl('Apodemus_sylvaticus_1.jpg', 800),
+          fallbackImg: commonsFileUrl('Wood_mouse_(Apodemus_sylvaticus).jpg', 800),
+          backupImgs: [
+            commonsFileUrl('Apodemus_sylvaticus.jpg', 800)
+          ]
+        }
+      ];
+
+      // Laufende Nummerierung von 1 bis 37 sicherstellen
+      SPECIES_DATA.forEach((item, index) => {
+        item.nr = index + 1;
+      });
+
+      const FILTER_DEFS = [
+        { id: 'all', label: 'Alle (37)' },
+        { id: 'birds', label: 'Vögel (26)' },
+        { id: 'mammals', label: 'Säugetiere (11)' },
+        { id: 'meisen-finken-singvoegel', label: 'Meisen, Finken & Singvögel' },
+        { id: 'spechte-raben-tauben', label: 'Spechte, Rabenvögel & Tauben' },
+        { id: 'sittiche', label: 'Sittiche' },
+        { id: 'special', label: 'Besonderheiten / Nicht mehr da' }
+      ];
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let seenIds = loadSeenIds();
+
+      function loadSeenIds() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? new Set(parsed) : new Set();
+        } catch (err) {
+          return new Set();
+        }
+      }
+
+      function saveSeenIds() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(seenIds)));
+        } catch (err) {
+          // Falls localStorage nicht verfügbar ist, läuft die App trotzdem weiter
+        }
+      }
+
+      function showStatus(msg) {
+        const el = document.getElementById('statusMessage');
+        if (!el) return;
+        el.textContent = msg;
+        window.clearTimeout(el._timer);
+        el._timer = window.setTimeout(() => {
+          el.textContent = '';
+        }, 2200);
+      }
+
+      function updateCounter() {
+        const counterEl = document.getElementById('seenCounter');
+        if (counterEl) {
+          counterEl.textContent = seenIds.size + ' / ' + SPECIES_DATA.length;
+        }
+      }
+
+      function renderFilterButtons() {
+        const bar = document.getElementById('filterBar');
+        if (!bar) return;
+        bar.innerHTML = '';
+
+        FILTER_DEFS.forEach((def) => {
+          const isActive = activeFilter === def.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = def.label;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.className = isActive
+            ? 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#0f4f35] text-white shadow-2xs cursor-pointer transition'
+            : 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer transition';
+
+          btn.addEventListener('click', () => {
+            activeFilter = def.id;
+            renderFilterButtons();
+            renderCards();
+          });
+
+          bar.appendChild(btn);
+        });
+      }
+
+      function matchesFilterAndSearch(item) {
+        if (activeFilter !== 'all' && !item.categories.includes(activeFilter)) {
+          return false;
+        }
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return true;
+
+        const haystack = [
+          String(item.nr),
+          item.name,
+          item.latin,
+          item.statusBadge,
+          item.sound || '',
+          item.type === 'mammal' ? 'säugetier säugetiere' : 'vogel vögel',
+          ...item.features
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return haystack.includes(q);
+      }
+
+      function toggleSeen(id, cardEl, btnEl) {
+        if (seenIds.has(id)) {
+          seenIds.delete(id);
+          showStatus('Häkchen entfernt');
+        } else {
+          seenIds.add(id);
+          showStatus('Als gesehen gespeichert');
+        }
+        saveSeenIds();
+        updateCounter();
+        syncCardVisualState(id, cardEl, btnEl);
+      }
+
+      function syncCardVisualState(id, cardEl, btnEl) {
+        const checked = seenIds.has(id);
+        if (cardEl) {
+          cardEl.classList.toggle('is-seen', checked);
+        }
+        if (btnEl) {
+          btnEl.setAttribute('aria-checked', String(checked));
+          btnEl.classList.toggle('is-checked', checked);
+          btnEl.innerHTML =
+            '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        }
+      }
+
+      function attachImageFallback(imgEl, item) {
+        let stage = 0;
+        let commonsApiAttempted = false;
+
+        async function tryWikimediaCommonsApi() {
+          if (commonsApiAttempted) return false;
+          commonsApiAttempted = true;
+
+          const searchTerms = [item.wikiTitle, item.name, item.latin]
+            .filter(Boolean)
+            .map((s) => String(s).replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s*\(\?\)\s*/g, ' ').trim());
+
+          for (const term of searchTerms) {
+            if (!term) continue;
+            try {
+              const endpoint =
+                'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*' +
+                '&generator=search&gsrnamespace=6&gsrlimit=4&prop=imageinfo&iiprop=url' +
+                '&iiurlwidth=800&gsrsearch=' +
+                encodeURIComponent(term);
+
+              const resp = await fetch(endpoint);
+              if (!resp.ok) continue;
+              const data = await resp.json();
+              const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+
+              for (const page of pages) {
+                const info = page && Array.isArray(page.imageinfo) ? page.imageinfo[0] : null;
+                const resolvedUrl = (info && (info.thumburl || info.url)) || '';
+                if (resolvedUrl && /\.(jpe?g|png|webp)(\?|$)/i.test(resolvedUrl) && !/map|distribution|range/i.test(resolvedUrl)) {
+                  imgEl.src = resolvedUrl;
+                  return true;
+                }
+              }
+            } catch (err) {
+              // Bei Netzwerkfehlern nächsten Fallback nutzen
+            }
+          }
+          return false;
+        }
+
+        const candidateUrls = [
+          item.fallbackImg,
+          ...(Array.isArray(item.backupImgs) ? item.backupImgs : [])
+        ].filter(Boolean);
+
+        imgEl.addEventListener('error', async () => {
+          if (stage < candidateUrls.length) {
+            const nextUrl = candidateUrls[stage];
+            stage += 1;
+            if (nextUrl && nextUrl !== imgEl.src) {
+              imgEl.src = nextUrl;
+              return;
+            }
+          }
+
+          if (!commonsApiAttempted) {
+            const foundViaApi = await tryWikimediaCommonsApi();
+            if (foundViaApi) {
+              return;
+            }
+          }
+
+          const accent = item.type === 'mammal' ? '92400e' : '0f4f35';
+          imgEl.src = neutralPhotoFallback(item.name, accent);
+        });
+      }
+
+      function renderCards() {
+        const grid = document.getElementById('cardsGrid');
+        const empty = document.getElementById('emptyState');
+        const countText = document.getElementById('visibleCountText');
+        const showAllLink = document.getElementById('showAllLink');
+
+        if (!grid) return;
+        const filtered = SPECIES_DATA.filter(matchesFilterAndSearch);
+
+        grid.innerHTML = '';
+
+        if (countText) {
+          countText.textContent = 'Zeige ' + filtered.length + ' von ' + SPECIES_DATA.length + ' Arten';
+        }
+        if (showAllLink) {
+          const isFiltered = activeFilter !== 'all' || searchQuery.trim() !== '';
+          showAllLink.classList.toggle('hidden', !isFiltered);
+        }
+
+        if (filtered.length === 0) {
+          if (empty) empty.classList.remove('hidden');
+          return;
+        }
+        if (empty) empty.classList.add('hidden');
+
+        filtered.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'species-card bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-2xs flex flex-col';
+          card.dataset.id = item.id;
+
+          const visualWrap = document.createElement('div');
+          visualWrap.className = 'card-visual-box relative h-48 bg-stone-100 overflow-hidden shrink-0';
+
+          const img = document.createElement('img');
+          img.src = item.img;
+          img.alt = item.name + ' (' + item.latin + ')';
+          img.loading = 'lazy';
+          img.referrerPolicy = 'no-referrer';
+          img.className = 'w-full h-full object-cover';
+          attachImageFallback(img, item);
+
+          const nrBadge = document.createElement('span');
+          nrBadge.textContent = String(item.nr);
+          nrBadge.className =
+            'absolute top-3 left-3 w-8 h-8 rounded-full bg-stone-900/80 text-white text-xs font-extrabold flex items-center justify-center shadow-2xs';
+
+          const checkBtn = document.createElement('button');
+          checkBtn.type = 'button';
+          checkBtn.setAttribute('role', 'checkbox');
+          checkBtn.setAttribute('aria-label', item.name + ' als gesehen abhaken');
+          checkBtn.title = item.name + ' als gesehen abhaken';
+          checkBtn.className = 'check-box-btn absolute top-3 right-3';
+          checkBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleSeen(item.id, card, checkBtn);
+          });
+
+          visualWrap.appendChild(img);
+          visualWrap.appendChild(nrBadge);
+          visualWrap.appendChild(checkBtn);
+
+          const body = document.createElement('div');
+          body.className = 'p-4 flex-1 flex flex-col justify-between gap-3';
+
+          const topInfo = document.createElement('div');
+          topInfo.className = 'space-y-1.5';
+
+          const badgeRow = document.createElement('div');
+          badgeRow.className = 'flex flex-wrap items-center gap-1.5';
+
+          const groupPill = document.createElement('span');
+          groupPill.textContent = item.type === 'mammal' ? 'Säugetier' : 'Vogel';
+          groupPill.className =
+            item.type === 'mammal'
+              ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900'
+              : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900';
+          badgeRow.appendChild(groupPill);
+
+          if (item.statusBadge) {
+            const notePill = document.createElement('span');
+            notePill.textContent = item.statusBadge;
+            notePill.className = item.isSpecial
+              ? 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200/80'
+              : 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-100 text-stone-700';
+            badgeRow.appendChild(notePill);
+          }
+
+          const title = document.createElement('h2');
+          title.textContent = item.name;
+          title.className = 'text-base sm:text-lg font-bold text-stone-900 leading-snug';
+
+          const latin = document.createElement('p');
+          latin.textContent = item.latin;
+          latin.className = 'text-xs italic text-stone-500';
+
+          const ul = document.createElement('ul');
+          ul.className = 'mt-2 space-y-1 text-xs sm:text-sm text-stone-700 list-disc pl-4';
+          item.features.forEach((feat) => {
+            const li = document.createElement('li');
+            li.textContent = feat;
+            ul.appendChild(li);
+          });
+
+          topInfo.appendChild(badgeRow);
+          topInfo.appendChild(title);
+          topInfo.appendChild(latin);
+          topInfo.appendChild(ul);
+
+          if (item.sound) {
+            const soundBox = document.createElement('div');
+            soundBox.className = 'mt-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/70 px-3 py-2 text-xs text-stone-800';
+
+            const soundLabel = document.createElement('span');
+            soundLabel.textContent = 'Tierlaute: ';
+            soundLabel.className = 'font-bold text-emerald-950';
+
+            const soundText = document.createElement('span');
+            soundText.textContent = item.sound;
+
+            soundBox.appendChild(soundLabel);
+            soundBox.appendChild(soundText);
+            topInfo.appendChild(soundBox);
+          }
+
+          const cardFooter = document.createElement('div');
+          cardFooter.className = 'pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2';
+
+          const wikiLink = document.createElement('a');
+          wikiLink.href = wikiDeUrl(item.wikiTitle);
+          wikiLink.target = '_blank';
+          wikiLink.rel = 'noopener noreferrer';
+          wikiLink.textContent = 'Wikipedia ↗';
+          wikiLink.className =
+            'inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 hover:text-emerald-950 hover:underline';
+
+          const soundLink = document.createElement('a');
+          soundLink.href = xenoCantoUrl(item.soundQuery || item.latin || item.name);
+          soundLink.target = '_blank';
+          soundLink.rel = 'noopener noreferrer';
+          soundLink.textContent = 'Stimmaufnahmen (xeno-canto) ↗';
+          soundLink.className =
+            'inline-flex items-center gap-1 text-xs font-semibold text-amber-900 hover:text-amber-950 hover:underline';
+
+          cardFooter.appendChild(wikiLink);
+          cardFooter.appendChild(soundLink);
+
+          body.appendChild(topInfo);
+          body.appendChild(cardFooter);
+
+          card.appendChild(visualWrap);
+          card.appendChild(body);
+
+          syncCardVisualState(item.id, card, checkBtn);
+          grid.appendChild(card);
+        });
+      }
+
+      function bindEvents() {
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const resetChecksBtn = document.getElementById('resetChecksBtn');
+        const printListBtn = document.getElementById('printListBtn');
+        const resetViewBtn = document.getElementById('resetViewBtn');
+        const showAllLink = document.getElementById('showAllLink');
+
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value || '';
+            if (clearSearchBtn) {
+              clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+            }
+            renderCards();
+          });
+        }
+
+        if (clearSearchBtn && searchInput) {
+          clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchQuery = '';
+            clearSearchBtn.classList.add('hidden');
+            renderCards();
+            searchInput.focus();
+          });
+        }
+
+        if (resetChecksBtn) {
+          resetChecksBtn.addEventListener('click', () => {
+            seenIds.clear();
+            saveSeenIds();
+            updateCounter();
+            renderCards();
+            showStatus('Alle Häkchen zurückgesetzt');
+          });
+        }
+
+        if (printListBtn) {
+          printListBtn.addEventListener('click', () => {
+            window.print();
+          });
+        }
+
+        const resetAllFilters = () => {
+          activeFilter = 'all';
+          searchQuery = '';
+          if (searchInput) {
+            searchInput.value = '';
+          }
+          if (clearSearchBtn) {
+            clearSearchBtn.classList.add('hidden');
+          }
+          renderFilterButtons();
+          renderCards();
+        };
+
+        if (resetViewBtn) {
+          resetViewBtn.addEventListener('click', resetAllFilters);
+        }
+        if (showAllLink) {
+          showAllLink.addEventListener('click', resetAllFilters);
+        }
+      }
+
+      function init() {
+        updateCounter();
+        renderFilterButtons();
+        renderCards();
+        bindEvents();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
