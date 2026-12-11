@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unsere Vögel, Säugetiere &amp; Schnecken am Futterplatz – Beobachtungsliste</title>
+  <title>Unsere Tiere am Futterplatz &amp; im Garten – Beobachtungsliste</title>
   <!-- Tailwind CSS für responsives Layout & Abstände -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -129,7 +129,7 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-6 min-h-14 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <span class="font-bold text-stone-900 text-sm sm:text-base tracking-tight truncate block">
-          Unsere Vögel, Säugetiere &amp; Schnecken am Futterplatz
+          Unsere Tiere am Futterplatz &amp; im Garten
         </span>
       </div>
 
@@ -141,27 +141,27 @@
 
   <!-- Druck-Kopfzeile (nur beim Drucken sichtbar) -->
   <div class="print-only-header hidden">
-    <h1 class="text-lg font-bold text-stone-900">Unsere Vögel, Säugetiere &amp; Schnecken am Futterplatz</h1>
-    <p class="text-xs text-stone-600">Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel, 11 Säugetiere &amp; 4 Schnecken · © 2026 Marianne Zutz / Paolo Colaninno</p>
+    <h1 class="text-lg font-bold text-stone-900">Unsere Tiere am Futterplatz &amp; im Garten</h1>
+    <p class="text-xs text-stone-600">Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel, 11 Säugetiere, 4 Schnecken &amp; 7 Insekten/Kleintiere · © 2026 Marianne Zutz / Paolo Colaninno</p>
   </div>
 
   <!-- Hauptinhalt -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
 
-    <!-- 1. Header-Bereich mit Zähler 'GESEHEN 0 / 41' und 'Liste drucken' -->
+    <!-- 1. Header-Bereich mit Zähler 'GESEHEN 0 / 48' und 'Liste drucken' -->
     <section class="hero-green rounded-2xl p-4 sm:p-5 text-white shadow-md">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div class="flex items-center gap-3.5">
           <div class="bg-white/15 border border-white/25 rounded-2xl px-4 py-2.5 text-center min-w-[108px] shrink-0">
             <div class="text-[10px] font-extrabold tracking-widest uppercase text-emerald-100">GESEHEN</div>
-            <div id="seenCounter" class="text-2xl sm:text-3xl font-extrabold tabular-nums leading-tight">0 / 41</div>
+            <div id="seenCounter" class="text-2xl sm:text-3xl font-extrabold tabular-nums leading-tight">0 / 48</div>
           </div>
           <div>
             <h1 class="text-lg sm:text-xl font-bold leading-snug">
-              Unsere Vögel, Säugetiere &amp; Schnecken am Futterplatz
+              Unsere Tiere am Futterplatz &amp; im Garten
             </h1>
             <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">
-              Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel, 11 Säugetiere &amp; 4 Schnecken · © 2026 Marianne Zutz / Paolo Colaninno
+              Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel, 11 Säugetiere, 4 Schnecken &amp; 7 Insekten/Kleintiere · © 2026 Marianne Zutz / Paolo Colaninno
             </p>
           </div>
         </div>
@@ -238,17 +238,17 @@
 
     <!-- Anzahl- und Statuszeile über dem Kartenraster -->
     <div class="no-print flex items-center justify-between gap-2 px-1 text-xs sm:text-sm text-stone-600">
-      <span id="visibleCountText" class="font-medium">Zeige 41 von 41 Arten</span>
+      <span id="visibleCountText" class="font-medium">Zeige 48 von 48 Arten</span>
       <button
         type="button"
         id="showAllLink"
         class="hidden font-semibold text-emerald-800 hover:text-emerald-950 underline underline-offset-2 cursor-pointer"
       >
-        Alle 41 Arten anzeigen
+        Alle 48 Arten anzeigen
       </button>
     </div>
 
-    <!-- 4. Kartenraster für alle 41 Arten -->
+    <!-- 4. Kartenraster für alle 48 Arten -->
     <section id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" aria-label="Beobachtete Arten"></section>
 
     <!-- Leerer Zustand bei Suchtreffer = 0 -->
@@ -263,7 +263,7 @@
   <footer class="bg-white border-t border-stone-200/90 mt-8">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-600">
       <div class="font-semibold text-stone-800">© 2026 Marianne Zutz / Paolo Colaninno</div>
-      <div>Unsere Vögel, Säugetiere &amp; Schnecken am Futterplatz · 26 Vögel, 11 Säugetiere &amp; 4 Schnecken</div>
+      <div>Unsere Tiere am Futterplatz &amp; im Garten · 26 Vögel, 11 Säugetiere, 4 Schnecken &amp; 7 Insekten/Kleintiere</div>
     </div>
   </footer>
 
@@ -312,7 +312,7 @@
         return 'https://placehold.co/800x480/e8ede9/' + accent + '?text=' + cleanLabel;
       }
 
-      // 26 Vogelarten + 11 Säugetiere + 4 Schnecken = 41 Arten
+      // 26 Vogelarten + 11 Säugetiere + 4 Schnecken + 7 Insekten & Kleintiere = 48 Arten
       const SPECIES_DATA = [
         // 1 - 26: Vogelarten
         {
@@ -1153,19 +1153,155 @@
           ],
           img: commonsFileUrl('Arion_vulgaris_01.jpg', 800),
           fallbackImg: commonsFileUrl('Arion_lusitanicus_1.jpg', 800)
+        },
+
+        // 42 - 48: Insekten & Kleintiere (7 Arten)
+        {
+          id: 'insekt-01',
+          nr: 42,
+          type: 'insect',
+          categories: ['insects'],
+          name: 'Dunkle Erdhummel',
+          latin: 'Bombus terrestris',
+          statusBadge: 'Fleißige Bestäuberin',
+          isSpecial: false,
+          wikiTitle: 'Dunkle_Erdhummel',
+          sound: 'Tiefes, gleichmäßiges Brummen im Flug; Königinnen schon im Vorfrühling bodennah unterwegs.',
+          features: [
+            'Pelziger schwarzer Körper mit zwei gelben Binden und auffällig weißer Hinterleibsspitze',
+            'Fliegt bereits bei kühlen Temperaturen (ab ca. 5–8 °C) und leichtem Nieselregen',
+            'Friedliche, unverzichtbare Bestäuberin für Frühblüher, Beeren und Obstgehölze'
+          ],
+          img: commonsFileUrl('Bombus_terrestris_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Bombus_terrestris.jpg', 800)
+        },
+        {
+          id: 'insekt-02',
+          nr: 43,
+          type: 'insect',
+          categories: ['insects'],
+          name: 'Siebenpunkt-Marienkäfer',
+          latin: 'Coccinella septempunctata',
+          statusBadge: 'Blattlausjäger',
+          isSpecial: false,
+          wikiTitle: 'Siebenpunkt-Marienkäfer',
+          sound: 'Lautlos – krabbelt an milden Tagen aus Winterverstecken hervor.',
+          features: [
+            'Leuchtend rote Flügeldecken mit genau 7 schwarzen Punkten und schwarzem Halsschild',
+            'Käfer und Larven fressen im Garten große Mengen Blattläuse',
+            'Überwintert oft in kleinen Gruppen unter Laub, Rinde oder in Mauerritzen'
+          ],
+          img: commonsFileUrl('Coccinella_septempunctata_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Coccinella_septempunctata.jpg', 800)
+        },
+        {
+          id: 'insekt-03',
+          nr: 44,
+          type: 'insect',
+          categories: ['insects'],
+          name: 'Kellerassel',
+          latin: 'Porcellio scaber',
+          statusBadge: 'Landkrebstier & Humushelfer',
+          isSpecial: false,
+          wikiTitle: 'Kellerassel',
+          sound: 'Lautlos – vorwiegend nachts an feuchten, schattigen Plätzen aktiv.',
+          features: [
+            'Biologisch ein Landkrebstier mit grau-schieferfarbenem, gegliedertem Panzer',
+            'Atmet über Kiemen und braucht daher Feuchtigkeit unter Steinen, Töpfen und Holz',
+            'Nützlicher Zersetzer, der abgestorbene Pflanzenreste in wertvollen Humus verwandelt'
+          ],
+          img: commonsFileUrl('Porcellio_scaber_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Porcellio_scaber.jpg', 800)
+        },
+        {
+          id: 'insekt-04',
+          nr: 45,
+          type: 'insect',
+          categories: ['insects'],
+          name: 'Mauerbiene (Rote / Gehörnte)',
+          latin: 'Osmia bicornis / O. cornuta',
+          statusBadge: 'Friedliche Wildbiene',
+          isSpecial: false,
+          wikiTitle: 'Rote_Mauerbiene',
+          sound: 'Leises, hohes Summen beim Anflug auf Blüten und Nisthilfen.',
+          features: [
+            'Dicht pelzig rötlich-braun behaart (Gehörnte Mauerbiene mit schwarzem Kopf/Bruststück)',
+            'Erscheint schon ab März an Obstblüten, Weiden und Frühblühern',
+            'Sehr friedliche Solitärbiene ohne Staat; nutzt hohle Stängel und Insektenhotels'
+          ],
+          img: commonsFileUrl('Osmia_bicornis_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Osmia_rufa_female.jpg', 800)
+        },
+        {
+          id: 'insekt-05',
+          nr: 46,
+          type: 'insect',
+          categories: ['insects', 'special'],
+          name: 'Hausmutter',
+          latin: 'Noctua pronuba',
+          statusBadge: 'Nachtfalter mit gelben Hinterflügeln',
+          isSpecial: true,
+          wikiTitle: 'Hausmutter',
+          sound: 'Lautlos – dämmerungs- und nachtaktiv.',
+          features: [
+            'Kräftiger Eulenfalter mit unauffällig braun gemusterten Vorderflügeln als Tarnung',
+            'Im Flug oder bei Störung blitzen leuchtend gelb-orange Hinterflügel mit schwarzem Band auf',
+            'Ruht tagsüber gern geschützt in Hecken, Schuppen oder unter Dachvorsprüngen'
+          ],
+          img: commonsFileUrl('Noctua_pronuba_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Noctua_pronuba.jpg', 800)
+        },
+        {
+          id: 'insekt-06',
+          nr: 47,
+          type: 'insect',
+          categories: ['insects'],
+          name: 'Grüne Stinkwanze',
+          latin: 'Palomena prasina',
+          statusBadge: 'Schildwanze im Garten',
+          isSpecial: false,
+          wikiTitle: 'Grüne_Stinkwanze',
+          sound: 'Brummendes Fluggeräusch; sondert bei Bedrängung ein typisches Abwehrsekret ab.',
+          features: [
+            'Schildförmiger Körper (ca. 12–14 mm), im Sommer leuchtend grün, vor der Überwinterung bronzefarben',
+            'Völlig harmlos für Menschen; saugt an Blättern, Knospen und Früchten von Sträuchern',
+            'Im Herbst oft auch Graue Gartenwanze / Marmorierte Baumwanze an Hauswänden zu sehen'
+          ],
+          img: commonsFileUrl('Palomena_prasina_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Palomena_prasina.jpg', 800)
+        },
+        {
+          id: 'insekt-07',
+          nr: 48,
+          type: 'insect',
+          categories: ['insects'],
+          name: 'Gemeine Feuerwanze',
+          latin: 'Pyrrhocoris apterus',
+          statusBadge: 'Auffälliges rot-schwarzes Muster',
+          isSpecial: false,
+          wikiTitle: 'Gemeine_Feuerwanze',
+          sound: 'Lautlos – sonnt sich oft gesellig in größeren Gruppen.',
+          features: [
+            'Leuchtend rote Grundfarbe mit markantem schwarzem Punkt- und Dreiecksmuster auf dem Rücken',
+            'Sitzt meist gesellig an sonnigen Baumstämmen (besonders Linden), Mauern und im Falllaub',
+            'Völlig harmlos für Gartenpflanzen: ernährt sich vor allem von heruntergefallenen Pflanzensamen'
+          ],
+          img: commonsFileUrl('Pyrrhocoris_apterus_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Pyrrhocoris_apterus.jpg', 800)
         }
       ];
 
-      // Laufende Nummerierung von 1 bis 41 sicherstellen
+      // Laufende Nummerierung von 1 bis 48 sicherstellen
       SPECIES_DATA.forEach((item, index) => {
         item.nr = index + 1;
       });
 
       const FILTER_DEFS = [
-        { id: 'all', label: 'Alle (41)' },
+        { id: 'all', label: 'Alle (48)' },
         { id: 'birds', label: 'Vögel (26)' },
         { id: 'mammals', label: 'Säugetiere (11)' },
         { id: 'snails', label: 'Schnecken (4)' },
+        { id: 'insects', label: 'Insekten & Kleintiere (7)' },
         { id: 'meisen-finken-singvoegel', label: 'Meisen, Finken & Singvögel' },
         { id: 'spechte-raben-tauben', label: 'Spechte, Rabenvögel & Tauben' },
         { id: 'sittiche', label: 'Sittiche' },
@@ -1249,6 +1385,8 @@
             ? 'säugetier säugetiere'
             : item.type === 'snail'
             ? 'schnecke schnecken weichtier'
+            : item.type === 'insect'
+            ? 'insekt insekten kleintier kleintiere wanze wanzen'
             : 'vogel vögel';
 
         const haystack = [
@@ -1355,7 +1493,14 @@
             }
           }
 
-          const accent = item.type === 'mammal' ? '92400e' : item.type === 'snail' ? '0369a1' : '0f4f35';
+          const accent =
+            item.type === 'mammal'
+              ? '92400e'
+              : item.type === 'snail'
+              ? '0369a1'
+              : item.type === 'insect'
+              ? '6d28d9'
+              : '0f4f35';
           imgEl.src = neutralPhotoFallback(item.name, accent);
         });
       }
@@ -1437,6 +1582,9 @@
           } else if (item.type === 'snail') {
             groupPill.textContent = 'Schnecke';
             groupPill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-900';
+          } else if (item.type === 'insect') {
+            groupPill.textContent = 'Insekt / Kleintier';
+            groupPill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-violet-100 text-violet-900';
           } else {
             groupPill.textContent = 'Vogel';
             groupPill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900';
@@ -1478,7 +1626,8 @@
             soundBox.className = 'mt-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/70 px-3 py-2 text-xs text-stone-800';
 
             const soundLabel = document.createElement('span');
-            soundLabel.textContent = item.type === 'snail' ? 'Hinweis: ' : 'Tierlaute: ';
+            soundLabel.textContent =
+              item.type === 'snail' || item.type === 'insect' ? 'Hinweis: ' : 'Tierlaute: ';
             soundLabel.className = 'font-bold text-emerald-950';
 
             const soundText = document.createElement('span');
@@ -1513,7 +1662,8 @@
             cardFooter.appendChild(soundLink);
           } else {
             const silentBadge = document.createElement('span');
-            silentBadge.textContent = 'Lautlos (Weichtier)';
+            silentBadge.textContent =
+              item.type === 'snail' ? 'Lautlos (Weichtier)' : 'Garten- & Kleintier';
             silentBadge.className = 'text-xs text-stone-400 font-medium';
             cardFooter.appendChild(silentBadge);
           }
@@ -1534,7 +1684,6 @@
         const clearSearchBtn = document.getElementById('clearSearchBtn');
         const resetChecksBtn = document.getElementById('resetChecksBtn');
         const printListBtn = document.getElementById('printListBtn');
-        const resetViewBtn = document.getElementById('resetViewBtn');
         const showAllLink = document.getElementById('showAllLink');
 
         if (searchInput) {
@@ -1586,9 +1735,6 @@
           renderCards();
         };
 
-        if (resetViewBtn) {
-          resetViewBtn.addEventListener('click', resetAllFilters);
-        }
         if (showAllLink) {
           showAllLink.addEventListener('click', resetAllFilters);
         }
