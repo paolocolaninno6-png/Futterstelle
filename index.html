@@ -142,26 +142,26 @@
   <!-- Druck-Kopfzeile (nur beim Drucken sichtbar) -->
   <div class="print-only-header hidden">
     <h1 class="text-lg font-bold text-stone-900">Unsere Tiere am Futterplatz &amp; im Garten</h1>
-    <p class="text-xs text-stone-600">Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel, 11 Säugetiere, 4 Schnecken &amp; 7 Insekten/Kleintiere · © 2026 Marianne Zutz / Paolo Colaninno</p>
+    <p class="text-xs text-stone-600">Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel, 11 Säugetiere, 4 Schnecken &amp; 9 Insekten/Kleintiere · © 2026 Marianne Zutz / Paolo Colaninno</p>
   </div>
 
   <!-- Hauptinhalt -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
 
-    <!-- 1. Header-Bereich mit Zähler 'GESEHEN 0 / 48' und 'Liste drucken' -->
+    <!-- 1. Header-Bereich mit Zähler 'GESEHEN 0 / 50' und 'Liste drucken' -->
     <section class="hero-green rounded-2xl p-4 sm:p-5 text-white shadow-md">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div class="flex items-center gap-3.5">
           <div class="bg-white/15 border border-white/25 rounded-2xl px-4 py-2.5 text-center min-w-[108px] shrink-0">
             <div class="text-[10px] font-extrabold tracking-widest uppercase text-emerald-100">GESEHEN</div>
-            <div id="seenCounter" class="text-2xl sm:text-3xl font-extrabold tabular-nums leading-tight">0 / 48</div>
+            <div id="seenCounter" class="text-2xl sm:text-3xl font-extrabold tabular-nums leading-tight">0 / 50</div>
           </div>
           <div>
             <h1 class="text-lg sm:text-xl font-bold leading-snug">
               Unsere Tiere am Futterplatz &amp; im Garten
             </h1>
             <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">
-              Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel, 11 Säugetiere, 4 Schnecken &amp; 7 Insekten/Kleintiere · © 2026 Marianne Zutz / Paolo Colaninno
+              Beobachtungsliste für Garten, Hof &amp; Futterstelle · 26 Vögel, 11 Säugetiere, 4 Schnecken &amp; 9 Insekten/Kleintiere · © 2026 Marianne Zutz / Paolo Colaninno
             </p>
           </div>
         </div>
@@ -238,17 +238,17 @@
 
     <!-- Anzahl- und Statuszeile über dem Kartenraster -->
     <div class="no-print flex items-center justify-between gap-2 px-1 text-xs sm:text-sm text-stone-600">
-      <span id="visibleCountText" class="font-medium">Zeige 48 von 48 Arten</span>
+      <span id="visibleCountText" class="font-medium">Zeige 50 von 50 Arten</span>
       <button
         type="button"
         id="showAllLink"
         class="hidden font-semibold text-emerald-800 hover:text-emerald-950 underline underline-offset-2 cursor-pointer"
       >
-        Alle 48 Arten anzeigen
+        Alle 50 Arten anzeigen
       </button>
     </div>
 
-    <!-- 4. Kartenraster für alle 48 Arten -->
+    <!-- 4. Kartenraster für alle 50 Arten -->
     <section id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" aria-label="Beobachtete Arten"></section>
 
     <!-- Leerer Zustand bei Suchtreffer = 0 -->
@@ -263,7 +263,7 @@
   <footer class="bg-white border-t border-stone-200/90 mt-8">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-600">
       <div class="font-semibold text-stone-800">© 2026 Marianne Zutz / Paolo Colaninno</div>
-      <div>Unsere Tiere am Futterplatz &amp; im Garten · 26 Vögel, 11 Säugetiere, 4 Schnecken &amp; 7 Insekten/Kleintiere</div>
+      <div>Unsere Tiere am Futterplatz &amp; im Garten · 26 Vögel, 11 Säugetiere, 4 Schnecken &amp; 9 Insekten/Kleintiere</div>
     </div>
   </footer>
 
@@ -312,7 +312,7 @@
         return 'https://placehold.co/800x480/e8ede9/' + accent + '?text=' + cleanLabel;
       }
 
-      // 26 Vogelarten + 11 Säugetiere + 4 Schnecken + 7 Insekten & Kleintiere = 48 Arten
+      // 26 Vogelarten + 11 Säugetiere + 4 Schnecken + 9 Insekten & Kleintiere = 50 Arten
       const SPECIES_DATA = [
         // 1 - 26: Vogelarten
         {
@@ -1155,7 +1155,7 @@
           fallbackImg: commonsFileUrl('Arion_lusitanicus_1.jpg', 800)
         },
 
-        // 42 - 48: Insekten & Kleintiere (7 Arten)
+        // 42 - 50: Insekten & Kleintiere (9 Arten)
         {
           id: 'insekt-01',
           nr: 42,
@@ -1288,20 +1288,58 @@
           ],
           img: commonsFileUrl('Pyrrhocoris_apterus_01.jpg', 800),
           fallbackImg: commonsFileUrl('Pyrrhocoris_apterus.jpg', 800)
+        },
+        {
+          id: 'insekt-08',
+          nr: 49,
+          type: 'insect',
+          categories: ['insects', 'special'],
+          name: 'Marmorierte Baumwanze',
+          latin: 'Halyomorpha halys',
+          statusBadge: 'Häufiger Wohnungsgast',
+          isSpecial: true,
+          wikiTitle: 'Marmorierte_Baumwanze',
+          sound: 'Deutliches Brummen im Flug; gibt bei Störung ein starkes Abwehrsekret ab.',
+          features: [
+            'Ca. 12–17 mm lang, graubraun marmoriert mit hell-dunkel gemustertem Hinterleibsrand',
+            'Helle Ringel an den Fühlern; sucht ab Herbst geschützte Quartiere und taucht oft in Wohnungen auf',
+            'Völlig harmlos für Menschen (sticht nicht) und vermehrt sich nicht in Räumen'
+          ],
+          img: commonsFileUrl('Halyomorpha_halys_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Halyomorpha_halys.jpg', 800)
+        },
+        {
+          id: 'insekt-09',
+          nr: 50,
+          type: 'insect',
+          categories: ['insects'],
+          name: 'Graue Gartenwanze',
+          latin: 'Rhaphigaster nebulosa',
+          statusBadge: 'Graubraun gesprenkelt',
+          isSpecial: false,
+          wikiTitle: 'Graue_Gartenwanze',
+          sound: 'Summendes Fluggeräusch; sondert bei Bedrängung einen deutlichen Geruch ab.',
+          features: [
+            'Ca. 14–16 mm lang, graugelb bis braun gefleckt mit schwarz-gelbem Seitenrand',
+            'Dunkle Fühler mit hellen Ringeln an der Basis der hinteren Glieder und Bauch-Dorn auf der Unterseite',
+            'Überwintert geschützt an Mauern, Gehölzen oder gelegentlich in Räumen'
+          ],
+          img: commonsFileUrl('Rhaphigaster_nebulosa_01.jpg', 800),
+          fallbackImg: commonsFileUrl('Rhaphigaster.nebulosa.6903.jpg', 800)
         }
       ];
 
-      // Laufende Nummerierung von 1 bis 48 sicherstellen
+      // Laufende Nummerierung von 1 bis 50 sicherstellen
       SPECIES_DATA.forEach((item, index) => {
         item.nr = index + 1;
       });
 
       const FILTER_DEFS = [
-        { id: 'all', label: 'Alle (48)' },
+        { id: 'all', label: 'Alle (50)' },
         { id: 'birds', label: 'Vögel (26)' },
         { id: 'mammals', label: 'Säugetiere (11)' },
         { id: 'snails', label: 'Schnecken (4)' },
-        { id: 'insects', label: 'Insekten & Kleintiere (7)' },
+        { id: 'insects', label: 'Insekten & Kleintiere (9)' },
         { id: 'meisen-finken-singvoegel', label: 'Meisen, Finken & Singvögel' },
         { id: 'spechte-raben-tauben', label: 'Spechte, Rabenvögel & Tauben' },
         { id: 'sittiche', label: 'Sittiche' },
@@ -1386,7 +1424,7 @@
             : item.type === 'snail'
             ? 'schnecke schnecken weichtier'
             : item.type === 'insect'
-            ? 'insekt insekten kleintier kleintiere wanze wanzen'
+            ? 'insekt insekten kleintier kleintiere wanze wanzen baumwanze gartenwanze'
             : 'vogel vögel';
 
         const haystack = [
