@@ -147,6 +147,19 @@
 
   <!-- Hauptinhalt -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+ <div class="weather-widget">
+  <div class="weather-main">
+    <span id="weather-icon" aria-hidden="true">⛅</span>
+    <span id="weather-temp">-- °C</span>
+  </div>
+  <span class="separator" aria-hidden="true">|</span>
+  <div class="weather-details">
+    <span title="Niederschlag">💧 <span id="weather-rain">-- mm</span></span>
+    <span title="Windgeschwindigkeit">💨 <span id="weather-wind">-- km/h</span></span>
+  </div>
+  <span class="separator" aria-hidden="true">|</span>
+  <span id="live-time">--:--</span>
+</div>
 
     <!-- 1. Header-Bereich mit Zähler 'GESEHEN 0 / 50' und 'Liste drucken' -->
     <section class="hero-green rounded-2xl p-4 sm:p-5 text-white shadow-md">
@@ -1793,4 +1806,56 @@
     })();
   </script>
 </body>
-</html>
+<script>
+  // Grob gerundete Koordinaten (werden auf der Seite NICHT angezeigt)
+  const LAT = 51.02;
+  const LON = 6.90;
+
+  function updateClock() {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const el = document.getElementById('live-time');
+    if (el) el.textContent = `${hours}:${minutes} Uhr`;
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+
+  function getWeatherIcon(code) {
+    if (code === 0) return '☀️';
+    if (code <= 3) return '⛅';
+    if (code <= 48) return '🌫️';
+    if (code <= 67) return '🌧️';
+    if (code <= 77) return '❄️';
+    if (code <= 82) return '🌦️';
+    if (code <= 86) return '🌨️';
+    return '⛈️';
+  }
+
+  async function loadWeather() {
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,precipitation,wind_speed_10m,weather_code&timezone=auto`;
+      const res = await fetch(url);
+      const data = await res.json();
+      const c = data.current;
+
+      const iconEl = document.getElementById('weather-icon');
+      const tempEl = document.getElementById('weather-temp');
+      const rainEl = document.getElementById('weather-rain');
+      const windEl = document.getElementById('weather-wind');
+
+      if (iconEl) iconEl.textContent = getWeatherIcon(c.weather_code);
+      if (tempEl) tempEl.textContent = `${Math.round(c.temperature_2m)} °C`;
+      if (rainEl) rainEl.textContent = `${c.precipitation.toFixed(1).replace('.', ',')} mm`;
+      if (windEl) windEl.textContent = `${Math.round(c.wind_speed_10m)} km/h`;
+    } catch (e) {
+      const tempEl = document.getElementById('weather-temp');
+      if (tempEl) tempEl.textContent = 'n.v.';
+    }
+  }
+
+  loadWeather();
+  setInterval(loadWeather, 15 * 60 * 1000);
+</script>
+</body>
+ </html>
