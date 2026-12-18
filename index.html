@@ -120,6 +120,71 @@
         border-top: 1px solid #cbd5e1 !important;
       }
     }
+     .weather-widget {
+      --bg: rgba(255, 255, 255, 0.85);
+      --text: #18221d;
+      --muted: #526059;
+      --border: rgba(24, 34, 29, 0.14);
+
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: fit-content !important;
+      max-width: 100% !important;
+      gap: 10px !important;
+      padding: 10px 18px !important;
+      border-radius: 999px !important;
+      background: var(--bg) !important;
+      border: 1px solid var(--border) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+      font-size: 0.95rem !important;
+      line-height: 1.2 !important;
+      color: var(--text) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
+      margin: 0 auto 16px !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .weather-widget {
+        --bg: rgba(29, 43, 36, 0.92);
+        --text: #f3f5f2;
+        --muted: #a7b5ae;
+        --border: rgba(255, 255, 255, 0.16);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+      }
+    }
+
+    .weather-main,
+    .weather-details {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      white-space: nowrap !important;
+    }
+
+    .weather-main {
+      font-weight: 600 !important;
+      font-size: 1.05rem !important;
+    }
+
+    .weather-details {
+      font-size: 0.9rem !important;
+      color: var(--muted) !important;
+    }
+
+    #live-time {
+      font-weight: 500 !important;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap !important;
+    }
+
+    .separator {
+      color: var(--muted) !important;
+      opacity: 0.45 !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
