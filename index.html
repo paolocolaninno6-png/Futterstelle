@@ -184,7 +184,31 @@
     .separator {
       color: var(--muted) !important;
       opacity: 0.45 !important;
+    }     
+    .weather-details.is-raining .rain-pill {
+      color: #0369a1 !important;
+      font-weight: 700 !important;
+      background: rgba(14, 165, 233, 0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
+
+    .daylight-badge {
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(24, 34, 29, 0.08);
+      color: var(--text) !important;
+      white-space: nowrap !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .daylight-badge {
+        background: rgba(255, 255, 255, 0.14);
+      }
+    }
+
       @media print {
       .weather-widget {
         display: none !important;
@@ -224,13 +248,14 @@
   </div>
   <span class="separator" aria-hidden="true">|</span>
   <div class="weather-details">
-    <span title="Niederschlag">💧 <span id="weather-rain">-- mm</span></span>
+     <span class="rain-pill" title="Niederschlag">💧 <span id="weather-rain">-- mm</span></span>
     <span title="Windgeschwindigkeit">💨 <span id="weather-wind">-- km/h</span></span>
   </div>
   <span class="separator" aria-hidden="true">|</span>
-  <span id="live-time">--:--</span>
-</div>
+  <span id="live-time">--</<span class="separator" aria-hidden="true">|</span>
+<span id="daylight-badge" class="daylight-badge">Tag</span>
 
+</div>
     <!-- 1. Header-Bereich mit Zähler 'GESEHEN 0 / 50' und 'Liste drucken' -->
     <section class="hero-green rounded-2xl p-4 sm:p-5 text-white shadow-md">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
