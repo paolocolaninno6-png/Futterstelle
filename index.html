@@ -1912,10 +1912,16 @@
     const minutes = String(now.getMinutes()).padStart(2, '0');
     const el = document.getElementById('live-time');
     if (el) el.textContent = `${hours}:${minutes} Uhr`;
-  }
+  const badge = document.getElementById('daylight-badge');
+if (badge) {
+  const h = now.getHours() + now.getMinutes() / 60;
+  const isDay = h >= 7.5 && h < 18.5;
+  badge.textContent = isDay ? 'Tag' : 'Nacht';
+  badge.classList.toggle('is-night', !isDay);
+}
+}
   updateClock();
-  setInterval(updateClock, 10000);
-
+setInterval(updateClock, 10000);
   function getWeatherIcon(code) {
     if (code === 0) return '☀️';
     if (code <= 3) return '⛅';
@@ -1942,8 +1948,11 @@
       if (iconEl) iconEl.textContent = getWeatherIcon(c.weather_code);
       if (tempEl) tempEl.textContent = `${Math.round(c.temperature_2m)} °C`;
       if (rainEl) rainEl.textContent = `${c.precipitation.toFixed(1).replace('.', ',')} mm`;
-      if (windEl) windEl.textContent = `${Math.round(c.wind_speed_10m)} km/h`;
+      if (windEl) windEl.textContent = `${Math.round(c.wind_speed_10m)} km/h`;const rainVal = parseFloat(c?.precipitation ?? 0);
+const detailsEl = document.querySelector('.weather-details');
+if (detailsEl) detailsEl.classList.toggle('is-raining', Number(c?.precipitation ?? 0) > 0);
     } catch (e) {
+
       const tempEl = document.getElementById('weather-temp');
       if (tempEl) tempEl.textContent = 'n.v.';
     }
