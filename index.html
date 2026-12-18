@@ -185,7 +185,12 @@
       color: var(--muted) !important;
       opacity: 0.45 !important;
     }
-  </style>
+      @media print {
+      .weather-widget {
+        display: none !important;
+      }
+    }
+ </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
